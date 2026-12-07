@@ -69,3 +69,17 @@ class NguonDuLieu(ABC):
 
     def __repr__(self) -> str:
         return f"{type(self).__name__}(thu_muc_tho={str(self._thu_muc_tho)!r})"
+
+
+class KhoKetQua:
+    """Ghi các bảng trung gian ra thư mục interim."""
+
+    def __init__(self, thu_muc_tam: Path) -> None:
+        self._thu_muc_tam = Path(thu_muc_tam)
+
+    def ghi_bang_nap(self, bang: pd.DataFrame) -> Path:
+        """Ghi bảng xếp chồng ra bang_nap.csv."""
+        self._thu_muc_tam.mkdir(parents=True, exist_ok=True)
+        duong_dan = self._thu_muc_tam / "bang_nap.csv"
+        bang.to_csv(duong_dan, index=False, encoding="utf-8")
+        return duong_dan
