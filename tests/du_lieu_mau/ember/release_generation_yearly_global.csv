@@ -1,0 +1,251 @@
+Area,ISO 3 code,Year,Area type,Electricity source,Is aggregated source,Generation (TWh),Generation YoY change (TWh),Generation YoY change (%),Share of generation (%),Share of generation YoY change (% points),Capacity (GW),Emissions (MtCO2e),Emissions YoY change (MtCO2e),Emissions YoY change (%),Share of emissions (%),Emissions intensity (gCO2e/kWh),Continent,Ember region,EU member,OECD member,G20 member,G7 member,ASEAN member
+Indonesia,IDN,2018,Country or economy,Solar,FALSE,0.16,0.061,61.616,0.044,0.014,0.07,0.008,0.003,60,0.003,50,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Wind,FALSE,0.19,0.19,,0.053,0.053,0.14,0.002,0.002,,0.001,10.526,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Hydro,FALSE,28.146,3.341,13.469,7.825,0.379,5.77,0.669,0.08,13.582,0.27,23.769,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Bioenergy,FALSE,20.448,0.92,4.711,5.685,-0.177,1.87,4.421,0.199,4.713,1.787,216.207,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Other renewables,FALSE,14.33,1.271,9.733,3.984,0.064,0.01,0.539,0.048,9.776,0.218,37.613,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Coal,FALSE,213.283,20.092,10.4,59.294,1.3,29.97,184.268,17.215,10.305,74.502,863.96,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Gas,FALSE,59.004,1.617,2.818,16.403,-0.824,16.54,41.537,1.138,2.817,16.794,703.969,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Other fossil,FALSE,24.146,-0.905,-3.613,6.713,-0.807,4.64,15.888,-0.596,-3.616,6.424,657.997,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Net imports,FALSE,1.496,0.377,33.691,0.416,0.08,,0,0,,0,0,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Wind and solar,TRUE,0.35,0.251,253.535,0.097,0.067,0.21,0.01,0.005,100,0.004,28.571,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,"Hydro, bioenergy and other renewables",TRUE,62.924,5.532,9.639,17.493,0.264,7.65,5.629,0.326,6.147,2.276,89.457,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Renewables,TRUE,63.274,5.783,10.059,17.59,0.332,7.86,5.639,0.332,6.256,2.28,89.12,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Clean,TRUE,63.274,5.783,10.059,17.59,0.332,7.86,5.639,0.332,6.256,2.28,89.12,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Fossil,TRUE,296.433,20.804,7.548,82.41,-0.332,51.15,241.694,17.758,7.93,97.72,815.341,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Total generation,TRUE,359.707,26.587,7.981,100,0,59.01,247.332,18.089,7.891,100,687.593,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2018,Country or economy,Demand,TRUE,361.203,26.964,8.067,100.416,0.08,,,,,,,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Solar,FALSE,0.188,0.028,17.5,0.049,0.005,0.16,0.009,0.001,12.5,0.003,47.872,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Wind,FALSE,0.484,0.294,154.737,0.127,0.074,0.15,0.006,0.004,200,0.002,12.397,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Hydro,FALSE,27.779,-0.367,-1.304,7.273,-0.552,5.98,0.66,-0.009,-1.345,0.247,23.759,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Bioenergy,FALSE,20.706,0.258,1.262,5.421,-0.264,1.88,4.477,0.056,1.267,1.678,216.218,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Other renewables,FALSE,14.11,-0.22,-1.535,3.694,-0.29,0.01,0.531,-0.008,-1.484,0.199,37.633,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Coal,FALSE,237.497,24.214,11.353,62.18,2.886,34.38,204.812,20.544,11.149,76.744,862.377,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Gas,FALSE,64.394,5.39,9.135,16.859,0.456,18,45.332,3.795,9.136,16.986,703.979,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Other fossil,FALSE,16.793,-7.353,-30.452,4.397,-2.316,4.79,11.049,-4.839,-30.457,4.14,657.953,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Net imports,FALSE,1.683,0.187,12.5,0.441,0.025,,0,0,,0,0,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Wind and solar,TRUE,0.672,0.322,92,0.176,0.079,0.31,0.015,0.005,50,0.006,22.321,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,"Hydro, bioenergy and other renewables",TRUE,62.596,-0.328,-0.521,16.388,-1.105,7.87,5.668,0.039,0.693,2.124,90.549,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Renewables,TRUE,63.268,-0.006,-0.009,16.564,-1.026,8.18,5.683,0.044,0.78,2.129,89.824,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Clean,TRUE,63.268,-0.006,-0.009,16.564,-1.026,8.18,5.683,0.044,0.78,2.129,89.824,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Fossil,TRUE,318.683,22.25,7.506,83.435,1.025,57.17,261.194,19.5,8.068,97.871,819.604,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Total generation,TRUE,381.951,22.244,6.184,100,0,65.35,266.876,19.544,7.902,100,698.718,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2019,Country or economy,Demand,TRUE,383.635,22.432,6.21,100.441,0.025,,,,,,,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Solar,FALSE,0.241,0.053,28.191,0.063,0.014,0.17,0.011,0.002,22.222,0.004,45.643,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Wind,FALSE,0.475,-0.009,-1.86,0.125,-0.002,0.15,0.006,0,0,0.002,12.632,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Hydro,FALSE,30.879,3.1,11.16,8.126,0.853,6.12,0.734,0.074,11.212,0.279,23.77,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Bioenergy,FALSE,21.094,0.388,1.874,5.551,0.13,1.88,4.561,0.084,1.876,1.734,216.223,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Other renewables,FALSE,15.571,1.461,10.354,4.098,0.404,0.01,0.586,0.055,10.358,0.223,37.634,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Coal,FALSE,245.385,7.888,3.321,64.578,2.398,37.31,211.006,6.194,3.024,80.229,859.898,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Gas,FALSE,53.351,-11.043,-17.149,14.04,-2.819,19.2,37.558,-7.774,-17.149,14.28,703.979,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Other fossil,FALSE,12.984,-3.809,-22.682,3.417,-0.98,4.87,8.543,-2.506,-22.681,3.248,657.964,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Net imports,FALSE,1.553,-0.13,-7.724,0.409,-0.032,,0,0,,0,0,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Wind and solar,TRUE,0.716,0.044,6.548,0.188,0.012,0.32,0.017,0.002,13.333,0.006,23.743,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,"Hydro, bioenergy and other renewables",TRUE,67.545,4.949,7.906,17.776,1.388,8.01,5.88,0.212,3.74,2.236,87.053,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Renewables,TRUE,68.261,4.993,7.892,17.964,1.4,8.33,5.897,0.214,3.766,2.242,86.389,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Clean,TRUE,68.261,4.993,7.892,17.964,1.4,8.33,5.897,0.214,3.766,2.242,86.389,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Fossil,TRUE,311.719,-6.964,-2.185,82.036,-1.399,61.38,257.107,-4.087,-1.565,97.758,824.804,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Total generation,TRUE,379.98,-1.971,-0.516,100,0,69.71,263.004,-3.872,-1.451,100,692.152,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2020,Country or economy,Demand,TRUE,381.533,-2.102,-0.548,100.409,-0.032,,,,,,,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Solar,FALSE,0.263,0.022,9.129,0.065,0.002,0.22,0.012,0.001,9.091,0.004,45.627,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Wind,FALSE,0.437,-0.038,-8,0.108,-0.017,0.15,0.005,-0.001,-16.667,0.002,11.442,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Hydro,FALSE,31.165,0.286,0.926,7.677,-0.449,6.6,0.74,0.006,0.817,0.262,23.745,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Bioenergy,FALSE,21.926,0.832,3.944,5.401,-0.15,2.26,4.74,0.179,3.925,1.675,216.182,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Other renewables,FALSE,15.907,0.336,2.158,3.918,-0.18,0.01,0.598,0.012,2.048,0.211,37.594,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Coal,FALSE,263.345,17.96,7.319,64.869,0.291,39.83,226.109,15.103,7.158,79.912,858.604,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Gas,FALSE,60.052,6.701,12.56,14.792,0.752,19.94,42.275,4.717,12.559,14.941,703.973,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Other fossil,FALSE,12.868,-0.116,-0.893,3.17,-0.247,5,8.467,-0.076,-0.89,2.992,657.989,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Net imports,FALSE,0.983,-0.57,-36.703,0.242,-0.167,,0,0,,0,0,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Wind and solar,TRUE,0.7,-0.016,-2.235,0.172,-0.016,0.37,0.018,0.001,5.882,0.006,25.714,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,"Hydro, bioenergy and other renewables",TRUE,68.999,1.454,2.153,16.996,-0.78,8.87,6.079,0.199,3.384,2.148,88.103,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Renewables,TRUE,69.698,1.437,2.105,17.169,-0.795,9.24,6.097,0.2,3.392,2.155,87.477,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Clean,TRUE,69.698,1.437,2.105,17.169,-0.795,9.24,6.097,0.2,3.392,2.155,87.477,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Fossil,TRUE,336.264,24.545,7.874,82.831,0.795,64.77,276.851,19.744,7.679,97.845,823.314,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Total generation,TRUE,405.963,25.983,6.838,100,0,74.01,282.948,19.944,7.583,100,696.98,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2021,Country or economy,Demand,TRUE,406.945,25.412,6.66,100.242,-0.167,,,,,,,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Solar,FALSE,0.514,0.251,95.437,0.117,0.052,0.31,0.024,0.012,100,0.008,46.693,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Wind,FALSE,0.356,-0.081,-18.535,0.081,-0.027,0.15,0.004,-0.001,-20,0.001,11.236,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Hydro,FALSE,33.47,2.305,7.396,7.595,-0.082,6.69,0.795,0.055,7.432,0.257,23.753,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Bioenergy,FALSE,21.957,0.031,0.141,4.983,-0.418,3.07,4.747,0.007,0.148,1.535,216.195,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Other renewables,FALSE,16.685,0.778,4.891,3.786,-0.132,0.01,0.628,0.03,5.017,0.203,37.639,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Coal,FALSE,294.702,31.357,11.907,66.875,2.006,46.91,252.2,26.091,11.539,81.56,855.78,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Gas,FALSE,60.685,0.633,1.054,13.771,-1.021,20.78,42.721,0.446,1.055,13.816,703.98,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Other fossil,FALSE,12.309,-0.559,-4.344,2.793,-0.377,4.36,8.099,-0.368,-4.346,2.619,657.974,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Net imports,FALSE,0.814,-0.169,-17.192,0.185,-0.057,,0,0,,0,0,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Wind and solar,TRUE,0.87,0.17,24.286,0.197,0.025,0.46,0.029,0.011,61.111,0.009,33.333,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,"Hydro, bioenergy and other renewables",TRUE,72.112,3.113,4.512,16.364,-0.632,9.77,6.17,0.091,1.497,1.995,85.561,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Renewables,TRUE,72.982,3.284,4.712,16.561,-0.608,10.23,6.199,0.102,1.673,2.005,84.939,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Clean,TRUE,72.982,3.284,4.712,16.561,-0.608,10.23,6.199,0.102,1.673,2.005,84.939,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Fossil,TRUE,367.695,31.431,9.347,83.439,0.608,72.05,303.02,26.169,9.452,97.995,824.107,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Total generation,TRUE,440.677,34.714,8.551,100,0,82.28,309.219,26.271,9.285,100,701.691,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Indonesia,IDN,2022,Country or economy,Demand,TRUE,441.491,34.546,8.489,100.185,-0.057,,,,,,,Asia,Asia,FALSE,FALSE,TRUE,FALSE,TRUE
+Namibia,NAM,2018,Country or economy,Solar,FALSE,0.23,0.12,109.091,16.312,10.097,0.12,0.011,0.006,120,19.869,47.826,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Wind,FALSE,0.02,0.02,,1.418,1.418,0.01,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Hydro,FALSE,1.14,-0.45,-28.302,80.851,-8.98,0.35,0.027,-0.011,-28.947,48.769,23.684,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Bioenergy,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Other renewables,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Nuclear,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Coal,FALSE,0.02,-0.05,-71.429,1.418,-2.537,0.12,0.017,-0.043,-71.667,30.706,850,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Gas,FALSE,0,0,,0,0,,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Other fossil,FALSE,0,0,,0,0,0.06,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Net imports,FALSE,3.22,0.41,14.591,228.369,69.612,,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Wind and solar,TRUE,0.25,0.14,127.273,17.73,11.515,0.13,0.011,0.006,120,19.869,44,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,"Hydro, bioenergy and other renewables",TRUE,1.14,-0.45,-28.302,80.851,-8.98,0.35,0.027,-0.011,-28.947,48.769,23.684,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Renewables,TRUE,1.39,-0.31,-18.235,98.582,2.537,0.48,0.038,-0.005,-11.628,68.637,27.338,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Clean,TRUE,1.39,-0.31,-18.235,98.582,2.537,0.48,0.038,-0.005,-11.628,68.637,27.338,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Fossil,TRUE,0.02,-0.05,-71.429,1.418,-2.537,0.18,0.017,-0.043,-71.667,30.706,850,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Total generation,TRUE,1.41,-0.36,-20.339,100,0,0.66,0.055,-0.048,-46.602,99.343,39.007,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2018,Country or economy,Demand,TRUE,4.63,0.05,1.092,328.369,69.612,,,,,,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Solar,FALSE,0.36,0.13,56.522,26.087,9.775,0.19,0.017,0.006,54.545,21.05,47.222,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Wind,FALSE,0.02,0,0,1.449,0.031,0.01,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Hydro,FALSE,0.95,-0.19,-16.667,68.841,-12.01,0.35,0.023,-0.004,-14.815,28.479,24.211,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Bioenergy,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Other renewables,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Nuclear,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Coal,FALSE,0.04,0.02,100,2.899,1.481,0.12,0.034,0.017,100,42.099,850,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Gas,FALSE,0,0,,0,0,,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Other fossil,FALSE,0.01,0.01,,0.725,0.725,0.06,0.007,0.007,,8.667,700,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Net imports,FALSE,3.04,-0.18,-5.59,220.29,-8.079,,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Wind and solar,TRUE,0.38,0.13,52,27.536,9.806,0.2,0.017,0.006,54.545,21.05,44.737,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,"Hydro, bioenergy and other renewables",TRUE,0.95,-0.19,-16.667,68.841,-12.01,0.35,0.023,-0.004,-14.815,28.479,24.211,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Renewables,TRUE,1.33,-0.06,-4.317,96.377,-2.205,0.55,0.04,0.002,5.263,49.529,30.075,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Clean,TRUE,1.33,-0.06,-4.317,96.377,-2.205,0.55,0.04,0.002,5.263,49.529,30.075,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Fossil,TRUE,0.05,0.03,150,3.623,2.205,0.18,0.041,0.024,141.176,50.767,820,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Total generation,TRUE,1.38,-0.03,-2.128,100,0,0.73,0.081,0.026,47.273,100.295,58.696,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2019,Country or economy,Demand,TRUE,4.42,-0.21,-4.536,320.29,-8.079,,,,,,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Solar,FALSE,0.41,0.05,13.889,20.5,-5.587,0.19,0.019,0.002,11.765,16.761,46.341,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Wind,FALSE,0.02,0,0,1,-0.449,0.01,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Hydro,FALSE,1.5,0.55,57.895,75,6.159,0.35,0.036,0.013,56.522,31.757,24,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Bioenergy,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Other renewables,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Nuclear,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Coal,FALSE,0.06,0.02,50,3,0.101,0.12,0.051,0.017,50,44.989,850,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Gas,FALSE,0,0,,0,0,,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Other fossil,FALSE,0.01,0,0,0.5,-0.225,0.1,0.007,0,0,6.175,700,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Net imports,FALSE,2.19,-0.85,-27.961,109.5,-110.79,,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Wind and solar,TRUE,0.43,0.05,13.158,21.5,-6.036,0.2,0.02,0.003,17.647,17.643,46.512,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,"Hydro, bioenergy and other renewables",TRUE,1.5,0.55,57.895,75,6.159,0.35,0.036,0.013,56.522,31.757,24,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Renewables,TRUE,1.93,0.6,45.113,96.5,0.123,0.55,0.055,0.015,37.5,48.518,28.497,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Clean,TRUE,1.93,0.6,45.113,96.5,0.123,0.55,0.055,0.015,37.5,48.518,28.497,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Fossil,TRUE,0.07,0.02,40,3.5,-0.123,0.22,0.058,0.017,41.463,51.164,828.571,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Total generation,TRUE,2,0.62,44.928,100,0,0.77,0.113,0.032,39.506,99.682,56.5,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2020,Country or economy,Demand,TRUE,4.19,-0.23,-5.204,209.5,-110.79,,,,,,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Solar,FALSE,0.48,0.07,17.073,31.788,11.288,0.19,0.023,0.004,21.053,28.622,47.917,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Wind,FALSE,0.02,0,0,1.325,0.325,0.01,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Hydro,FALSE,0.97,-0.53,-35.333,64.238,-10.762,0.35,0.023,-0.013,-36.111,28.622,23.711,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Bioenergy,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Other renewables,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Nuclear,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Coal,FALSE,0.04,-0.02,-33.333,2.649,-0.351,0.12,0.034,-0.017,-33.333,42.31,850,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Gas,FALSE,0,0,,0,0,,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Other fossil,FALSE,0,-0.01,-100,0,-0.5,0.1,0,-0.007,-100,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Net imports,FALSE,2.44,0.25,11.416,161.589,52.089,,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Wind and solar,TRUE,0.5,0.07,16.279,33.113,11.613,0.2,0.023,0.003,15,28.622,46,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,"Hydro, bioenergy and other renewables",TRUE,0.97,-0.53,-35.333,64.238,-10.762,0.35,0.023,-0.013,-36.111,28.622,23.711,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Renewables,TRUE,1.47,-0.46,-23.834,97.351,0.851,0.55,0.046,-0.009,-16.364,57.243,31.293,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Clean,TRUE,1.47,-0.46,-23.834,97.351,0.851,0.55,0.046,-0.009,-16.364,57.243,31.293,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Fossil,TRUE,0.04,-0.03,-42.857,2.649,-0.851,0.22,0.034,-0.024,-41.379,42.31,850,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Total generation,TRUE,1.51,-0.49,-24.5,100,0,0.77,0.08,-0.033,-29.204,99.553,52.98,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2021,Country or economy,Demand,TRUE,3.95,-0.24,-5.728,261.589,52.089,,,,,,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Solar,FALSE,0.5,0.02,4.167,37.879,6.091,0.25,0.024,0.001,4.348,40.241,48,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Wind,FALSE,0.02,0,0,1.515,0.19,0.01,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Hydro,FALSE,0.78,-0.19,-19.588,59.091,-5.147,0.35,0.019,-0.004,-17.391,31.858,24.359,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Bioenergy,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Other renewables,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Nuclear,FALSE,0,0,,0,0,0,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Coal,FALSE,0.02,-0.02,-50,1.515,-1.134,0.12,0.017,-0.017,-50,28.504,850,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Gas,FALSE,0,0,,0,0,,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Other fossil,FALSE,0,0,,0,0,0.07,0,0,,0,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Net imports,FALSE,2.75,0.31,12.705,208.333,46.744,,0,0,,0,0,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Wind and solar,TRUE,0.52,0.02,4,39.394,6.281,0.26,0.024,0.001,4.348,40.241,46.154,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,"Hydro, bioenergy and other renewables",TRUE,0.78,-0.19,-19.588,59.091,-5.147,0.35,0.019,-0.004,-17.391,31.858,24.359,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Renewables,TRUE,1.3,-0.17,-11.565,98.485,1.134,0.61,0.042,-0.004,-8.696,70.422,32.308,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Clean,TRUE,1.3,-0.17,-11.565,98.485,1.134,0.61,0.042,-0.004,-8.696,70.422,32.308,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Fossil,TRUE,0.02,-0.02,-50,1.515,-1.134,0.19,0.017,-0.017,-50,28.504,850,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Total generation,TRUE,1.32,-0.19,-12.583,100,0,0.8,0.06,-0.02,-25,100.603,45.455,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+Namibia,NAM,2022,Country or economy,Demand,TRUE,4.07,0.12,3.038,308.333,46.744,,,,,,,Africa,Africa,FALSE,FALSE,FALSE,FALSE,FALSE
+United States,USA,2018,Country or economy,Solar,FALSE,93.36,16.08,20.807,2.222,0.315,51.57,4.481,0.772,20.814,0.231,47.997,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Wind,FALSE,272.67,18.37,7.224,6.49,0.215,94.52,2.32,0.156,7.209,0.119,8.508,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Hydro,FALSE,286.62,-7.22,-2.457,6.822,-0.429,83.72,6.879,-0.173,-2.453,0.354,24,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Bioenergy,FALSE,61.83,-0.9,-1.435,1.472,-0.076,11.5,14.221,-0.207,-1.435,0.732,230.002,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Other renewables,FALSE,18.69,-0.35,-1.838,0.445,-0.025,1.12,0.71,-0.014,-1.934,0.037,37.988,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Nuclear,FALSE,807.08,2.13,0.265,19.209,-0.655,99.43,4.369,0.011,0.252,0.225,5.413,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Coal,FALSE,1149.49,-56.35,-4.673,27.359,-2.398,261.75,1091.543,-53.724,-4.691,56.156,949.589,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Gas,FALSE,1469.13,172.69,13.32,34.966,2.973,507.94,789.366,92.786,13.32,40.61,537.302,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Other fossil,FALSE,42.68,4.79,12.642,1.016,0.081,35.82,29.876,3.353,12.642,1.537,700,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Net imports,FALSE,44.46,-11.85,-21.044,1.058,-0.332,,0,0,,0,0,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Wind and solar,TRUE,366.03,34.45,10.39,8.712,0.53,146.09,6.801,0.928,15.801,0.35,18.58,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,"Hydro, bioenergy and other renewables",TRUE,367.14,-8.47,-2.255,8.738,-0.531,96.34,21.81,-0.394,-1.774,1.122,59.405,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Renewables,TRUE,733.17,25.98,3.674,17.45,-0.002,242.43,28.611,0.534,1.902,1.472,39.024,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Clean,TRUE,1540.25,28.11,1.859,36.659,-0.657,341.86,32.981,0.546,1.683,1.697,21.413,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Fossil,TRUE,2661.3,121.13,4.769,63.341,0.657,805.51,1910.786,42.416,2.27,98.303,717.99,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Total generation,TRUE,4201.55,149.24,3.683,100,0,1147.37,1943.766,42.962,2.26,100,462.631,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2018,Country or economy,Demand,TRUE,4246.01,137.39,3.344,101.058,-0.332,,,,,,,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Solar,FALSE,106.89,13.53,14.492,2.57,0.348,60.83,5.131,0.65,14.506,0.281,48.003,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Wind,FALSE,295.88,23.21,8.512,7.115,0.625,103.67,2.517,0.197,8.491,0.138,8.507,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Hydro,FALSE,282.61,-4.01,-1.399,6.796,-0.026,83.62,6.783,-0.096,-1.396,0.371,24.001,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Bioenergy,FALSE,57.51,-4.32,-6.987,1.383,-0.089,11,13.227,-0.994,-6.99,0.724,229.995,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Other renewables,FALSE,17.87,-0.82,-4.387,0.43,-0.015,1.06,0.679,-0.031,-4.366,0.037,37.997,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Nuclear,FALSE,809.41,2.33,0.289,19.465,0.256,98.12,4.382,0.013,0.298,0.24,5.414,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Coal,FALSE,964.96,-184.53,-16.053,23.205,-4.154,245.5,916.401,-175.142,-16.045,50.148,949.678,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Gas,FALSE,1585.81,116.68,7.942,38.135,3.169,518.21,852.059,62.693,7.942,46.627,537.302,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Other fossil,FALSE,37.44,-5.24,-12.277,0.9,-0.116,35.01,26.208,-3.668,-12.277,1.434,700,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Net imports,FALSE,39.04,-5.42,-12.191,0.939,-0.119,,0,0,,0,0,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Wind and solar,TRUE,402.77,36.74,10.037,9.686,0.974,164.5,7.648,0.847,12.454,0.419,18.989,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,"Hydro, bioenergy and other renewables",TRUE,357.99,-9.15,-2.492,8.609,-0.129,95.68,20.689,-1.121,-5.14,1.132,57.792,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Renewables,TRUE,760.76,27.59,3.763,18.295,0.845,260.18,28.337,-0.274,-0.958,1.551,37.248,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Clean,TRUE,1570.17,29.92,1.943,37.759,1.1,358.3,32.719,-0.262,-0.794,1.79,20.838,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Fossil,TRUE,2588.21,-73.09,-2.746,62.241,-1.1,798.72,1794.668,-116.118,-6.077,98.21,693.401,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Total generation,TRUE,4158.38,-43.17,-1.027,100,0,1157.02,1827.387,-116.379,-5.987,100,439.447,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2019,Country or economy,Demand,TRUE,4197.42,-48.59,-1.144,100.939,-0.119,,,,,,,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Solar,FALSE,130.72,23.83,22.294,3.233,0.663,75.79,6.275,1.144,22.296,0.377,48.003,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Wind,FALSE,337.94,42.06,14.215,8.358,1.243,118.48,2.875,0.358,14.223,0.173,8.507,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Hydro,FALSE,279.95,-2.66,-0.941,6.924,0.128,83.81,6.719,-0.064,-0.944,0.404,24.001,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Bioenergy,FALSE,54.7,-2.81,-4.886,1.353,-0.03,10.83,12.581,-0.646,-4.884,0.756,230,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Other renewables,FALSE,18.09,0.22,1.231,0.447,0.017,1.06,0.687,0.008,1.178,0.041,37.977,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Nuclear,FALSE,789.88,-19.53,-2.413,19.536,0.071,96.5,4.276,-0.106,-2.419,0.257,5.413,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Coal,FALSE,773.39,-191.57,-19.853,19.128,-4.077,233.84,734.577,-181.824,-19.841,44.127,949.814,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Gas,FALSE,1624.17,38.36,2.419,40.171,2.036,522.56,872.67,20.611,2.419,52.422,537.302,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Other fossil,FALSE,34.34,-3.1,-8.28,0.849,-0.051,31.17,24.038,-2.17,-8.28,1.444,700,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Net imports,FALSE,47.31,8.27,21.183,1.17,0.231,,0,0,,0,0,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Wind and solar,TRUE,468.66,65.89,16.359,11.591,1.905,194.27,9.15,1.502,19.639,0.55,19.524,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,"Hydro, bioenergy and other renewables",TRUE,352.74,-5.25,-1.467,8.724,0.115,95.7,19.987,-0.702,-3.393,1.201,56.662,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Renewables,TRUE,821.4,60.64,7.971,20.316,2.021,289.97,29.137,0.8,2.823,1.75,35.472,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Clean,TRUE,1611.28,41.11,2.618,39.852,2.093,386.47,33.413,0.694,2.121,2.007,20.737,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Fossil,TRUE,2431.9,-156.31,-6.039,60.148,-2.093,787.57,1631.284,-163.384,-9.104,97.993,670.786,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Total generation,TRUE,4043.18,-115.2,-2.77,100,0,1174.04,1664.698,-162.689,-8.903,100,411.73,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2020,Country or economy,Demand,TRUE,4090.49,-106.93,-2.548,101.17,0.231,,,,,,,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Solar,FALSE,164.42,33.7,25.78,3.958,0.725,94.79,7.892,1.617,25.769,0.448,47.999,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Wind,FALSE,378.2,40.26,11.913,9.105,0.747,132.85,3.218,0.343,11.93,0.183,8.509,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Hydro,FALSE,246.47,-33.48,-11.959,5.934,-0.99,84.25,5.915,-0.804,-11.966,0.336,23.999,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Bioenergy,FALSE,54.25,-0.45,-0.823,1.306,-0.047,10.28,12.478,-0.103,-0.819,0.709,230.009,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Other renewables,FALSE,18.24,0.15,0.829,0.439,-0.008,1.06,0.693,0.006,0.873,0.039,37.993,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Nuclear,FALSE,779.65,-10.23,-1.295,18.77,-0.766,95.55,4.221,-0.055,-1.286,0.24,5.414,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Coal,FALSE,898,124.61,16.112,21.62,2.492,225.14,852.66,118.083,16.075,48.441,949.51,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Gas,FALSE,1579.19,-44.98,-2.769,38.02,-2.151,529.28,848.502,-24.168,-2.769,48.204,537.302,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Other fossil,FALSE,35.2,0.86,2.504,0.847,-0.002,31.82,24.64,0.602,2.504,1.4,700,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Net imports,FALSE,39.31,-8,-16.91,0.946,-0.224,,0,0,,0,0,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Wind and solar,TRUE,542.62,73.96,15.781,13.064,1.473,227.64,11.11,1.96,21.421,0.631,20.475,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,"Hydro, bioenergy and other renewables",TRUE,318.96,-33.78,-9.576,7.679,-1.045,95.59,19.086,-0.901,-4.508,1.084,59.838,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Renewables,TRUE,861.58,40.18,4.892,20.743,0.427,323.23,30.196,1.059,3.635,1.715,35.047,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Clean,TRUE,1641.23,29.95,1.859,39.513,-0.339,418.78,34.417,1.004,3.005,1.955,20.97,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Fossil,TRUE,2512.39,80.49,3.31,60.487,0.339,786.24,1725.802,94.518,5.794,98.045,686.916,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Total generation,TRUE,4153.62,110.44,2.732,100,0,1205.02,1760.219,95.521,5.738,100,423.779,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2021,Country or economy,Demand,TRUE,4192.93,102.44,2.504,100.946,-0.224,,,,,,,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Solar,FALSE,205.07,40.65,24.723,4.784,0.826,112.84,9.843,1.951,24.721,0.559,47.998,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Wind,FALSE,434.3,56.1,14.833,10.131,1.026,141.5,3.695,0.477,14.823,0.21,8.508,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Hydro,FALSE,248.76,2.29,0.929,5.803,-0.131,84.39,5.97,0.055,0.93,0.339,23.999,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Bioenergy,FALSE,51.85,-2.4,-4.424,1.21,-0.096,10.08,11.926,-0.552,-4.424,0.678,230.01,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Other renewables,FALSE,18.16,-0.08,-0.439,0.424,-0.015,1.03,0.69,-0.003,-0.433,0.039,37.996,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Nuclear,FALSE,771.54,-8.11,-1.04,17.998,-0.772,94.66,4.177,-0.044,-1.042,0.237,5.414,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Coal,FALSE,831.51,-66.49,-7.404,19.397,-2.223,209.97,789.472,-63.188,-7.411,44.875,949.444,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Gas,FALSE,1687.06,107.87,6.831,39.354,1.334,536.05,906.461,57.959,6.831,51.524,537.302,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Other fossil,FALSE,38.64,3.44,9.773,0.901,0.054,34.41,27.048,2.408,9.773,1.537,700,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Net imports,FALSE,41.21,1.9,4.833,0.961,0.015,,0,0,,0,0,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Wind and solar,TRUE,639.37,96.75,17.83,14.915,1.851,254.34,13.538,2.428,21.854,0.77,21.174,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,"Hydro, bioenergy and other renewables",TRUE,318.77,-0.19,-0.06,7.436,-0.243,95.5,18.586,-0.5,-2.62,1.056,58.305,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Renewables,TRUE,958.14,96.56,11.207,22.35,1.607,349.84,32.124,1.928,6.385,1.826,33.527,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Clean,TRUE,1729.68,88.45,5.389,40.348,0.835,444.5,36.301,1.884,5.474,2.063,20.987,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Fossil,TRUE,2557.21,44.82,1.784,59.652,-0.835,780.43,1722.981,-2.821,-0.163,97.937,673.774,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Total generation,TRUE,4286.89,133.27,3.209,100,0,1224.93,1759.282,-0.937,-0.053,100,410.387,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
+United States,USA,2022,Country or economy,Demand,TRUE,4328.1,135.17,3.224,100.961,0.015,,,,,,,North America,North America,FALSE,TRUE,TRUE,TRUE,FALSE
