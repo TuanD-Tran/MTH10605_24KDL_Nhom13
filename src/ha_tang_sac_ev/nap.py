@@ -1,8 +1,16 @@
-import gzip, json
-import pandas as pd
+"""Ba lớp nạp dữ liệu thô: NapOCM, NapEmber, NapWorldBank."""
+
+import gzip
+import json
+import logging
 from pathlib import Path
 
-from src.ha_tang_sac_ev.lop_co_so import LoiNapDuLieu, NguonDuLieu, LoiThieuCot
+import pandas as pd
+
+from src.ha_tang_sac_ev.lop_co_so import LoiNapDuLieu, LoiThieuCot, NguonDuLieu
+
+NHAT_KY = logging.getLogger(__name__)
+
 
 class NapOCM(NguonDuLieu):
     """Đọc mỗi dòng của poi.jsonl.gz và trả về bảng xếp chồng."""
@@ -75,9 +83,10 @@ class NapOCM(NguonDuLieu):
             if khoa not in ban_ghi:
                 raise LoiThieuCot(str(NapOCM.TEP), khoa)
         poi = ban_ghi["poi"]
-        return [{
-            "ma_quoc_gia": ban_ghi["iso2"],
-            "poi_id": poi.get("ID"),
-            "ngay_tao": poi.get("DateCreated"),
-        }]
-
+        return [
+            {
+                "ma_quoc_gia": ban_ghi["iso2"],
+                "poi_id": poi.get("ID"),
+                "ngay_tao": poi.get("DateCreated"),
+            }
+        ]
