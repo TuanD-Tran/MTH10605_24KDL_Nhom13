@@ -52,7 +52,7 @@ def chay_nap_du_lieu(cau_hinh: CauHinh) -> None:
         cau_hinh: Doi tuong CauHinh chua thong tin duong dan thu muc du lieu.
     """
     bang = nap_du_lieu(cau_hinh.thu_muc_tho)
-    KhoKetQua(cau_hinh.thu_muc_interim).ghi_bang_nap(bang)
+    KhoKetQua(cau_hinh.thu_muc_tam).ghi_bang_nap(bang)
     logger.info("Nap: %d dong", len(bang))
     print("[Xong] Nap")
 
