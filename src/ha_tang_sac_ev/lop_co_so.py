@@ -1,4 +1,4 @@
-"""Lớp cơ sở: Exception của dự án, lớp trừu tượng NguonDuLieu và lớp KhoKetQua."""
+"""Lop co so: Exception cua du an, lop truu tuong NguonDuLieu va lop KhoKetQua."""
 
 from abc import ABC, abstractmethod
 from pathlib import Path
@@ -21,30 +21,26 @@ COT_XEP_CHONG: list[str] = [
 
 
 class LoiDuAn(Exception):
-    """Exception gốc của dự án."""
+    """Ngoai le goc cua du an."""
 
 
 class LoiCauHinh(LoiDuAn):
-    """Tệp cấu hình thiếu khóa hoặc sai kiểu."""
+    """Tep cau hinh thieu khoa hoac sai kieu."""
 
 
 class LoiNapDuLieu(LoiDuAn):
-    """Tệp nguồn không đọc được."""
+    """Ten nguon khong doc duoc."""
 
 
 class LoiThieuCot(LoiNapDuLieu):
-    """Tệp nguồn thiếu cột bắt buộc."""
+    """Tep nguon thieu cot bat buoc."""
 
     def __init__(self, tep: str, cot: str) -> None:
-        """
-        Khởi tạo ngoại lệ thông báo tệp nguồn thiếu cột bắt buộc.
+        """Khoi tao ngoai le thong bao tep nguon thieu cot bat buoc.
 
-        Tham số:
-            tep (str): Tên hoặc đường dẫn của tệp nguồn bị lỗi.
-            cot (str): Tên của cột bắt buộc đang thiếu trong tệp.
-
-        Trả về:
-            None: Phương thức khởi tạo không trả về giá trị.
+        Tham so:
+            tep: Ten hoac duong dan cua tep nguon bi loi.
+            cot: Ten cua cot bat buoc dang thieu trong tep nguon.
         """
         super().__init__(f"Tep {tep} thieu cot bat buoc: {cot}")
         self.tep = tep
@@ -52,102 +48,103 @@ class LoiThieuCot(LoiNapDuLieu):
 
 
 class LoiKhoaKhongKhop(LoiDuAn):
-    """Khóa ghép (iso3, nam) không khớp giữa các nguồn."""
+    """Khoa ghep (ma_quoc_gia, nam) khong khop giua cac nguon du lieu."""
 
 
 class NguonDuLieu(ABC):
-    """
-    Lớp trừu tượng cho một nguồn dữ liệu thô.
-
-    Thuộc tính lớp:
-        TEN_NGUON: Nhãn ghi vào cột nguồn, lớp con phải gán.
-    """
+    """Lop truu tuong dinh nghia giao dien chung cho mot nguon du lieu tho."""
 
     TEN_NGUON: str = ""
 
     def __init__(self, thu_muc_tho: Path) -> None:
-        """
-        Khởi tạo đối tượng với đường dẫn đến thư mục chứa dữ liệu thô.
+        """Khoi tao doi tuong voi duong dan den thu muc chua du lieu tho.
 
-        Tham số:
-            thu_muc_tho (Path): Đường dẫn tới thư mục lưu trữ các tệp dữ liệu thô.
-
-        Trả về:
-            None: Phương thức khởi tạo không trả về giá trị.
+        Tham so:
+            thu_muc_tho: Duong dan toi thu muc luu tru cac tep du lieu tho.
         """
         self._thu_muc_tho = Path(thu_muc_tho)
 
     @property
-    def ten_nguon(self) -> str:
-        """
-        Trả về nhãn định danh của nguồn dữ liệu để ghi vào cột 'nguon'.
+    def thu_muc_tho(self) -> Path:
+        """Tra ve duong dan thu muc du lieu tho.
 
-        Trả về:
-            str: Tên nhãn của nguồn dữ liệu.
+        Tra ve:
+            Doi tuong Path tro toi thu muc du lieu tho.
+        """
+        return self._thu_muc_tho
+
+    @property
+    def ten_nguon(self) -> str:
+        """Tra ve nhan dinh danh cua nguon du lieu de ghi vao cot 'nguon'.
+
+        Tra ve:
+            Chuoi ten nhan cua nguon du lieu.
         """
         return self.TEN_NGUON
 
     @abstractmethod
     def doc(self) -> pd.DataFrame:
-        """Đọc nguồn dữ liệu và trả về bảng theo COT_XEP_CHONG.
+        """Doc nguon du lieu va tra ve bang theo chuan COT_XEP_CHONG.
 
-        Trả về:
-            DataFrame có đúng các cột trong COT_XEP_CHONG.
+        Tra ve:
+            DataFrame co dung cac cot trong COT_XEP_CHONG.
 
-        Ngoại lệ:
-            LoiNapDuLieu: Tệp không đọc được.
-            LoiThieuCot: Tệp thiếu cột bắt buộc.
+        Ngoai le:
+            LoiNapDuLieu: Khi tep nguon khong doc duoc.
+            LoiThieuCot: Khi tep nguon thieu cot bat buoc.
         """
 
     @staticmethod
     def chuan_cot(bang: pd.DataFrame) -> pd.DataFrame:
-        """
-        Sắp xếp và chuẩn hóa cấu trúc bảng dữ liệu theo đúng danh sách cột trong COT_XEP_CHONG.
+        """Sap xep bang ve dung cac cot trong COT_XEP_CHONG.
 
-        Tham số:
-            bang (DataFrame): Bảng dữ liệu đầu vào cần chuẩn hóa cột.
+        Tham so:
+            bang: Bang cua mot nguon, da co cot nguon.
 
-        Trả về:
-            DataFrame: Bảng dữ liệu mới có thứ tự và tập hợp cột khớp với COT_XEP_CHONG.
+        Tra ve:
+            Bang moi, cot thieu thi de trong.
         """
         return bang.reindex(columns=COT_XEP_CHONG)
 
     def __repr__(self) -> str:
-        """
-        Trả về chuỗi biểu diễn chính thức của đối tượng phục vụ việc gỡ lỗi và hiển thị.
+        """Tra ve chuoi bieu dien chinh thuc cua doi tuong nguon du lieu.
 
-        Trả về:
-            str: Chuỗi mô tả tên lớp kèm giá trị đường dẫn thư mục thô hiện tại.
+        Tra ve:
+            Chuoi mo ta ten lop kem duong dan thu muc tho hien tai.
         """
         return f"{type(self).__name__}(thu_muc_tho={str(self._thu_muc_tho)!r})"
 
 
 class KhoKetQua:
-    """Quản lý việc lưu trữ các bảng dữ liệu trung gian ra thư mục interim."""
+    """Quan ly viec luu tru cac bang du lieu trung gian ra thu muc interim."""
 
     def __init__(self, thu_muc_tam: Path) -> None:
-        """
-        Khởi tạo đối tượng quản lý kho kết quả với đường dẫn thư mục tạm.
+        """Khoi tao doi tuong quan ly kho ket qua voi duong dan thu muc tam.
 
-        Tham số:
-            thu_muc_tam (Path): Đường dẫn đến thư mục lưu trữ các tệp trung gian.
-
-        Trả về:
-            None: Phương thức khởi tạo không trả về giá trị.
+        Tham so:
+            thu_muc_tam: Duong dan den thu muc luu tru cac tep trung gian.
         """
         self._thu_muc_tam = Path(thu_muc_tam)
 
-    def ghi_bang_nap(self, bang: pd.DataFrame) -> Path:
-        """
-        Ghi bảng dữ liệu đã xếp chồng ra tệp bang_nap.csv trong thư mục tạm.
+    def ghi_bang_nap(self, bang: pd.DataFrame, ten_tep: str = "bang_nap.csv") -> Path:
+        """Ghi bang du lieu da xep chong ra tep CSV trong thu muc tam.
 
-        Tham số:
-            bang (DataFrame): Bảng dữ liệu đã qua bước nạp và xếp chồng cần lưu trữ.
+        Tham so:
+            bang: Bang du lieu da qua buoc nap va xep chong can luu tru.
+            ten_tep: Ten tep CSV dau ra, mac dinh la 'bang_nap.csv'.
 
-        Trả về:
-            Path: Đường dẫn đầy đủ tới tệp bang_nap.csv vừa được tạo.
+        Tra ve:
+            Duong dan day du toi tep CSV vua duoc tao.
         """
         self._thu_muc_tam.mkdir(parents=True, exist_ok=True)
-        duong_dan = self._thu_muc_tam / "bang_nap.csv"
+        duong_dan = self._thu_muc_tam / ten_tep
         bang.to_csv(duong_dan, index=False, encoding="utf-8")
         return duong_dan
+
+    def __repr__(self) -> str:
+        """Tra ve chuoi bieu dien chinh thuc cua doi tuong kho ket qua.
+
+        Tra ve:
+            Chuoi mo ta ten lop kem duong dan thu muc tam hien tai.
+        """
+        return f"{type(self).__name__}(thu_muc_tam={str(self._thu_muc_tam)!r})"
