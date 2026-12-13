@@ -1,56 +1,51 @@
-"""Đọc và kiểm tra tệp cau_hinh.yaml."""
+"""Doc va kiem tra tep cau_hinh.yaml."""
 
 from pathlib import Path
 
 import yaml
 
-from src.ha_tang_sac_ev.lop_co_so import LoiCauHinh
+from .lop_co_so import LoiCauHinh
 
 
 class CauHinh:
-    """
-    Lưu trữ nội dung cấu hình từ tệp cau_hinh.yaml và cung cấp các thuộc tính đường dẫn đã kiểm tra.
+    """Luu tru noi dung cau_hinh.yaml va tra ve duong dan da kiem tra.
 
-    Thuộc tính lớp:
-        KHOA_BAT_BUOC: Bộ các khóa cấp cao bắt buộc phải có trong tệp cấu hình.
+    Thuoc tinh lop:
+        KHOA_BAT_BUOC: Bo cac khoa phai co trong tep cau hinh.
     """
 
     KHOA_BAT_BUOC = ("seed", "duong_dan", "nguon", "phan_tich")
 
     def __init__(self, du_lieu: dict) -> None:
-        """
-        Khởi tạo đối tượng cấu hình từ từ điển dữ liệu đã nạp.
+        """Khoi tao doi tuong cau hinh tu tu dien du lieu da nap.
 
-        Tham số:
-            du_lieu (dict): Từ điển chứa toàn bộ các thiết lập cấu hình của dự án.
-
-        Trả về:
-            None: Phương thức khởi tạo không trả về giá trị.
+        Tham so:
+            du_lieu: Tu dien chua toan bo cac thiet lap cau hinh cua du an.
         """
         self._du_lieu = du_lieu
 
     @classmethod
     def tu_tep(cls, tep: Path) -> "CauHinh":
-        """
-        Đọc tệp cau_hinh.yaml và kiểm tra tính hợp lệ của các khóa bắt buộc.
+        """Doc tep yaml va kiem tra cac khoa bat buoc.
 
-        Tham số:
-            tep (Path): Đường dẫn đến tệp cau_hinh.yaml cần đọc.
+        Tham so:
+            tep: Duong dan toi cau_hinh.yaml.
 
-        Trả về:
-            CauHinh: Đối tượng của lớp CauHinh chứa dữ liệu đã được xác thực.
+        Tra ve:
+            Doi tuong CauHinh.
 
-        Ngoại lệ:
-            LoiCauHinh: Tệp không đọc được, sai cú pháp YAML,
-                        không phải ánh xạ khóa-giá trị hoặc thiếu khóa bắt buộc.
+        Ngoai le:
+            LoiCauHinh: Khong doc duoc tep hoac thieu khoa.
         """
         try:
-            with open(tep, encoding="utf-8") as f:
-                du_lieu = yaml.safe_load(f)
+            with open(tep, encoding="utf-8") as file:
+                du_lieu = yaml.safe_load(file)
         except (OSError, yaml.YAMLError) as loi:
             raise LoiCauHinh(f"Khong doc duoc tep cau hinh {tep}: {loi}") from loi
+
         if not isinstance(du_lieu, dict):
             raise LoiCauHinh(f"Tep {tep} khong phai bang khoa-gia tri")
+
         for khoa in cls.KHOA_BAT_BUOC:
             if khoa not in du_lieu:
                 raise LoiCauHinh(f"Tep {tep} thieu khoa: {khoa}")
@@ -58,80 +53,72 @@ class CauHinh:
 
     @property
     def seed(self) -> int:
-        """
-        Trả về giá trị hạt giống ngẫu nhiên dùng cho tính tái lập.
+        """Tra ve gia tri hat giong ngau nhien dung cho tinh tai lap.
 
-        Trả về:
-            int: Số nguyên hạt giống ngẫu nhiên.
+        Tra ve:
+            So nguyen hat giong ngau nhien.
         """
         return int(self._du_lieu["seed"])
 
     @property
     def thu_muc_tho(self) -> Path:
-        """
-        Trả về đường dẫn thư mục chứa dữ liệu thô ban đầu (raw).
+        """Tra ve duong dan thu muc chua du lieu tho ban dau.
 
-        Trả về:
-            Path: Đường dẫn tới thư mục dữ liệu thô.
+        Tra ve:
+            Duong dan toi thu muc du lieu tho.
         """
         return Path(self._du_lieu["duong_dan"]["raw"])
 
     @property
     def thu_muc_ngoai(self) -> Path:
-        """
-        Trả về đường dẫn thư mục chứa dữ liệu tham chiếu bên ngoài (external).
+        """Tra ve duong dan thu muc chua du lieu tham chieu ben ngoai.
 
-        Trả về:
-            Path: Đường dẫn tới thư mục dữ liệu ngoài.
+        Tra ve:
+            Duong dan toi thu muc du lieu ngoai.
         """
         return Path(self._du_lieu["duong_dan"]["external"])
 
     @property
     def thu_muc_tam(self) -> Path:
-        """
-        Trả về đường dẫn thư mục lưu trữ dữ liệu trung gian (interim).
+        """Tra ve duong dan thu muc chua du lieu trung gian.
 
-        Trả về:
-            Path: Đường dẫn tới thư mục dữ liệu trung gian.
+        Tra ve:
+            Duong dan toi thu muc du lieu trung gian.
         """
         return Path(self._du_lieu["duong_dan"]["interim"])
 
     @property
     def thu_muc_da_xu_ly(self) -> Path:
-        """
-        Trả về đường dẫn thư mục chứa dữ liệu sạch đã qua xử lý (processed).
+        """Tra ve duong dan thu muc chua du lieu sach da qua xu ly.
 
-        Trả về:
-            Path: Đường dẫn tới thư mục dữ liệu đã xử lý.
+        Tra ve:
+            Duong dan toi thu muc du lieu da xu ly.
         """
         return Path(self._du_lieu["duong_dan"]["processed"])
 
     @property
     def thu_muc_ket_qua(self) -> Path:
-        """
-        Trả về đường dẫn thư mục xuất các bảng biểu và kết quả phân tích.
+        """Tra ve duong dan thu muc xuat cac bang bieu va ket qua phan tich.
 
-        Trả về:
-            Path: Đường dẫn tới thư mục kết quả.
+        Tra ve:
+            Duong dan toi thu muc ket qua.
         """
         return Path(self._du_lieu["duong_dan"]["ket_qua"])
 
     @property
     def nguon(self) -> dict:
-        """
-        Trả về từ điển cấu hình chi tiết cho từng nguồn dữ liệu đầu vào.
+        """Tra ve tu dien cau hinh chi tiet cho tung nguon du lieu dau vao.
 
-        Trả về:
-            dict: Từ điển chứa tên tệp và thông số của các nguồn dữ liệu.
+        Tra ve:
+            Tu dien chua ten tep va thong so cua cac nguon du lieu.
         """
         return self._du_lieu["nguon"]
 
     @property
     def phan_tich(self) -> dict:
-        """
-        Trả về từ điển chứa các tham số phục vụ bước phân tích và thống kê.
+        """Tra ve tu dien chua cac tham so phuc vu buoc phan tich va thong ke.
 
-        Trả về:
-            dict: Từ điển chứa các tham số phân tích.
+        Tra ve:
+           Tu dien chua cac tham so phan tich.
         """
         return self._du_lieu["phan_tich"]
