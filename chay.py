@@ -81,5 +81,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-# git commit -m "Them chay.py khung argparse voi nam giai doan va logging"
