@@ -14,7 +14,7 @@ class CauHinh:
         KHOA_BAT_BUOC: Bo cac khoa phai co trong tep cau hinh.
     """
 
-    KHOA_BAT_BUOC = ("seed", "duong_dan", "nguon", "phan_tich")
+    KHOA_BAT_BUOC = ("seed", "duong_dan", "nguon", "phan_tich", "de_tai")
 
     def __init__(self, du_lieu: dict) -> None:
         """Khoi tao doi tuong cau hinh tu tu dien du lieu da nap.
@@ -122,3 +122,39 @@ class CauHinh:
            Tu dien chua cac tham so phan tich.
         """
         return self._du_lieu["phan_tich"]
+
+    @property
+    def duong_dan(self) -> dict[str, Path]:
+        """Tra ve moi duong dan trong nhanh duong_dan duoi dang Path.
+
+        Tra ve:
+            Tu dien ten khoa sang Path, vi du bang_nap, bang_sach.
+        """
+        return {
+            khoa: Path(gia_tri) for khoa, gia_tri in self._du_lieu["duong_dan"].items()
+        }
+
+    @property
+    def de_tai(self) -> dict:
+        """Tra ve nhom, thanh_vien, cau_hoi trong nhanh de_tai.
+
+        Tra ve:
+            Tu dien thong tin de tai.
+        """
+        return self._du_lieu["de_tai"]
+
+    def tham_so(self, khoa: str) -> object:
+        """Lay mot tham so trong nhanh phan_tich, bao loi ro neu thieu.
+
+        Tham so:
+            khoa: Ten khoa trong nhanh phan_tich.
+
+        Tra ve:
+            Gia tri cua khoa.
+
+        Ngoai le:
+            LoiCauHinh: Khi nhanh phan_tich khong co khoa nay.
+        """
+        if khoa not in self.phan_tich:
+            raise LoiCauHinh(f"cau_hinh.yaml thieu khoa phan_tich.{khoa}")
+        return self.phan_tich[khoa]
