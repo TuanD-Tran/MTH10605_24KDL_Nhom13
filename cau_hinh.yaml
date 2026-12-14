@@ -1,4 +1,8 @@
 seed: 10605
+de_tai:
+  nhom: "13"
+  thanh_vien: ["24280113 Tuan", "24280011 Duy", "24280098 Phu", "24280112 Truong"]
+  cau_hoi: "Ha tang sac xe dien va phat thai luoi dien (2015-2025)"
 duong_dan:
   raw: data/raw
   external: data/external
@@ -22,7 +26,7 @@ phan_tich:
   nguong_dau_sac_toi_thieu: 100
   nguong_nhom_luoi_gco2_kw: [100, 400]
   cong_suat_mac_dinh_kw: 22
-  ma_dong_dien_ac: [10, 20]
+  tien_to_ac: AC
   ma_nha_van_hanh_khong_ro: [1]
   gop_nha_van_hanh:
     tesla motors: Tesla
