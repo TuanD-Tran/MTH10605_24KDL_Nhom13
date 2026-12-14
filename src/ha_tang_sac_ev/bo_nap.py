@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.ha_tang_sac_ev.lop_co_so import NguonDuLieu
-from src.ha_tang_sac_ev.nap import NapEmber, NapOCM, NapWorldBank
+from .lop_co_so import NguonDuLieu
+from .nap import NapEmber, NapOCM, NapWorldBank
 
 
 class BoNap:
