@@ -413,3 +413,19 @@ class CauHoiDeTai:
             return 0.0
         cagr = self._bo.tang_truong.cagr(day_du[moc_dau], day_du[self._nam_cuoi], 5)
         return self._so(100 * cagr)
+
+def tong_hop(df: pd.DataFrame, theo: list[str]) -> pd.DataFrame:
+    """Tong hop so lieu theo cac cot duoc chi dinh.
+
+    Tham so:
+        df: bang du lieu da lam sach.
+        theo: danh sach ten cot dung de nhom.
+
+    Tra ve:
+        Bang moi, moi dong la mot nhom, kem cac cot thong ke mo ta.
+
+    Ngoai le:
+        LoiThieuCot: khi mot ten cot trong `theo` khong co trong df.
+        LoiDuAn: khi `theo` rong.
+    """
+    return PhanTichTongHop(theo).chay(df)
