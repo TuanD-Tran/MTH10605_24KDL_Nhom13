@@ -190,3 +190,73 @@ class NapEmber(NguonDuLieu):
                 )
             )
         return pd.concat(cac_khoi, ignore_index=True)
+    
+class NapWorldBank(NguonDuLieu):
+    """Doc cac trang JSON phan trang cua World Bank API."""
+
+    TEN_NGUON = "wb"
+    THU_MUC = "worldbank"
+    MAU_TEP = "*_trang*.json"
+
+    def doc(self) -> pd.DataFrame:
+        """Doc moi trang JSON trong worldbank/ va xep chong.
+
+        Tra ve:
+            DataFrame theo COT_XEP_CHONG, cot nguon la wb.
+
+        Ngoai le:
+            LoiThieuCot: Mot ban ghi thieu khoa bat buoc.
+            LoiNapDuLieu: Khong co tep, tep hong hoac tep khong co ban ghi.
+        """
+        thu_muc = self._thu_muc_tho / self.THU_MUC
+        cac_tep = sorted(thu_muc.glob(self.MAU_TEP))
+
+        if not cac_tep:
+            raise LoiNapDuLieu(f"Khong co trang json trong {thu_muc}")
+
+        cac_dong: list[dict] = []
+        for tep in cac_tep:
+            cac_dong.extend(self._doc_trang(tep))
+        bang = pd.DataFrame(cac_dong)
+        bang["nguon"] = self.ten_nguon
+        return self.chuan_cot(bang)
+
+    @staticmethod
+    def _doc_trang(tep: Path) -> list[dict]:
+        """Doc mot trang JSON World Bank va tra ve danh sach ban ghi chuan hoa.
+
+        Tham so:
+            tep: Duong dan den tep JSON mot trang cua World Bank.
+
+        Tra ve:
+            Danh sach tu dien gom ma_quoc_gia, nam, chi_tieu, gia_tri.
+
+        Ngoai le:
+            LoiNapDuLieu: Khi tep khong mo duoc, JSON hong hoac sai cau truc.
+            LoiThieuCot: Khi ban ghi thieu khoa country, date, indicator hoac value.
+        """
+        try:
+            with open(tep, encoding="utf-8") as f:
+                noi_dung = json.load(f)
+        except (OSError, json.JSONDecodeError) as loi:
+            raise LoiNapDuLieu(f"Khong doc duoc tep {tep.name}: {loi}") from loi
+        if (
+            not isinstance(noi_dung, list)
+            or len(noi_dung) < 2
+            or not isinstance(noi_dung[1], list)
+        ):
+            raise LoiNapDuLieu(f"Tep {tep.name} khong co danh sach ban ghi")
+        cac_dong = []
+        for ban_ghi in noi_dung[1]:
+            try:
+                cac_dong.append(
+                    {
+                        "ma_quoc_gia": ban_ghi["country"]["id"],
+                        "nam": ban_ghi["date"],
+                        "chi_tieu": ban_ghi["indicator"]["id"],
+                        "gia_tri": ban_ghi["value"],
+                    }
+                )
+            except KeyError as loi:
+                raise LoiThieuCot(tep.name, str(loi.args[0])) from loi
+        return cac_dong
