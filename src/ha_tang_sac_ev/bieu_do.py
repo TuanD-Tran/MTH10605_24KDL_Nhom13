@@ -142,6 +142,156 @@ class BieuDoXepHang(BieuDoPhanTich):
             truc.set_xlim(left=0)
             truc.set_title(tieu_de)
             truc.set_xlabel(nhan_x)
-        hinh.suptitle("Top nước theo đầu sạc ghi nhận (cam: ASEAN)")
+        hinh.suptitle("Top 10 quốc gia theo đầu sạc ghi nhận (cam: ASEAN)")
         hinh.tight_layout()
+        return hinh
+
+class BieuDoCoCau(BieuDoPhanTich):
+    """Co cau AC, DC nhanh, DC sieu nhanh theo nuoc dan dau va nha van hanh lon."""
+
+    def __init__(self, bo: BoPhanTich) -> None:
+        """Khoi tao voi ten tep h2_co_cau_ac_dc.
+
+        Tham so:
+            bo: Doi tuong BoPhanTich.
+        """
+        super().__init__("h2_co_cau_ac_dc", bo)
+
+    def ve(self, bang: pd.DataFrame) -> Figure:
+        """Ve cot xep chong 100% cho nuoc dan dau va nha van hanh lon, khong dung banh.
+
+        Tham so:
+            bang: Bang rong tu lam_sach.
+
+        Tra ve:
+            Figure gom hai truc.
+        """
+        tq = self._bo.quoc_gia.chay(bang)
+        top_nuoc = tq[tq["du_dieu_kien"].astype(bool)].nlargest(
+            self._bo.top_n, "so_dau_sac"
+        )
+        nuoc = self._bo.co_cau_nuoc.chay(bang)
+        nuoc = nuoc[nuoc["iso3"].isin(top_nuoc["iso3"])]
+        nvh = self._bo.co_cau_nha_van_hanh.chay(bang).head(self._bo.top_n)
+        hinh = Figure(figsize=(11, 5))
+        cac_truc = hinh.subplots(1, 2)
+        cac_phan = (
+            (nuoc, "iso3", "Nước dẫn đầu"),
+            (nvh, "nha_van_hanh", "Nhà vận hành lớn"),
+        )
+        for truc, (du_lieu, cot, tieu_de) in zip(cac_truc, cac_phan):
+            du_lieu = du_lieu.dropna(subset=list(PhanTichCoCau.COT_TY_LE))
+            if du_lieu.empty:
+                self._trong(truc)
+                continue
+            du_lieu = du_lieu.iloc[::-1]
+            nhan = [str(x) for x in du_lieu[cot]]
+            trai = pd.Series(0.0, index=du_lieu.index)
+            for nhom, cot_ty_le in zip(NHOM_SAC, PhanTichCoCau.COT_TY_LE):
+                truc.barh(
+                    nhan,
+                    list(du_lieu[cot_ty_le]),
+                    left=list(trai),
+                    color=MAU_NHOM_SAC[nhom],
+                    label=NHAN_NHOM_SAC[nhom],
+                )
+                trai = trai + du_lieu[cot_ty_le]
+            truc.set_xlim(0, 100)
+            truc.set_xlabel("Tỷ trọng đầu sạc (%)")
+            truc.set_title(tieu_de)
+        cac_truc[0].legend(loc="lower right", fontsize=8)
+        hinh.suptitle("Cơ cấu đầu sạc theo công suất (tính theo số đầu sạc)")
+        hinh.tight_layout()
+        return hinh
+
+
+class BieuDoPhatThaiMatDo(BieuDoPhanTich):
+    """Phan tan cuong do phat thai va mat do dau sac, to mau theo nhom thu nhap."""
+
+    MOC_THU_NHAP = (1145.0, 4515.0, 14005.0)
+
+    def __init__(self, bo: BoPhanTich) -> None:
+        """Khoi tao voi ten tep h3_phat_thai_mat_do.
+
+        Tham so:
+            bo: Doi tuong BoPhanTich.
+        """
+        super().__init__("h3_phat_thai_mat_do", bo)
+
+    @classmethod
+    def _phan_nhom_thu_nhap(cls, gdp_dau_nguoi: pd.Series) -> pd.Series:
+        """Chia nhom thu nhap theo nguong GDP dau nguoi (USD)."""
+        thap, tb_thap, tb_cao = cls.MOC_THU_NHAP
+        nhan = [nhom for nhom, _, _ in NHOM_THU_NHAP]
+        return pd.cut(
+            gdp_dau_nguoi,
+            bins=[-float("inf"), thap, tb_thap, tb_cao, float("inf")],
+            labels=nhan,
+        ).astype("string")
+
+    def ve(self, bang: pd.DataFrame) -> Figure:
+        """Ve moi nuoc mot diem; truc tung log; ASEAN la hinh thoi co vien den.
+
+        Tham so:
+            bang: Bang rong tu lam_sach.
+
+        Tra ve:
+            Figure gom mot truc; nuoc co mat do bang 0 khong ve duoc tren truc log
+            va duoc ghi so luong trong chu thich truc x.
+        """
+        tq = self._bo.quoc_gia.chay(bang)
+        tq = tq[tq["du_dieu_kien"].astype(bool)].dropna(
+            subset=["dau_sac_tren_100k_dan", "phat_thai"]
+        )
+        so_khong = int((tq["dau_sac_tren_100k_dan"] <= 0).sum())
+        tq = tq[tq["dau_sac_tren_100k_dan"] > 0].copy()
+        hinh = Figure(figsize=(8, 5.5))
+        truc = hinh.subplots()
+        if tq.empty:
+            self._trong(truc)
+            return hinh
+        tq["nhom_thu_nhap"] = self._phan_nhom_thu_nhap(tq["gdp_dau_nguoi_usd"])
+        for nhom, nhan, mau in NHOM_THU_NHAP:
+            phan = tq[(tq["nhom_thu_nhap"] == nhom) & ~tq["la_asean"].astype(bool)]
+            truc.scatter(
+                phan["phat_thai"],
+                phan["dau_sac_tren_100k_dan"],
+                color=mau,
+                s=36,
+                alpha=0.8,
+                label=nhan,
+            )
+        asean = tq[tq["la_asean"].astype(bool)]
+        mau_nhom = {nhom: mau for nhom, _, mau in NHOM_THU_NHAP}
+        truc.scatter(
+            asean["phat_thai"],
+            asean["dau_sac_tren_100k_dan"],
+            marker="D",
+            s=70,
+            c=[mau_nhom.get(str(n), "#888888") for n in asean["nhom_thu_nhap"]],
+            edgecolors="black",
+            linewidths=1.2,
+            label="ASEAN (viền đen)",
+        )
+        for _, dong in asean.iterrows():
+            truc.annotate(
+                str(dong["iso3"]),
+                (dong["phat_thai"], dong["dau_sac_tren_100k_dan"]),
+                fontsize=7,
+                xytext=(4, 4),
+                textcoords="offset points",
+            )
+        truc.set_yscale("log")
+        truc.set_xlabel("Cường độ phát thải lưới điện (gCO₂e/kWh)")
+        truc.set_ylabel("Đầu sạc / 100 nghìn dân (thang log)")
+        truc.set_title("Mối tương quan giữa cường độ phát thải lưới điện và mật độ đầu sạc xe đ")
+        if so_khong:
+            truc.text(
+                0.01,
+                0.01,
+                f"Không vẽ {so_khong} nước có mật độ bằng 0",
+                transform=truc.transAxes,
+                fontsize=7,
+            )
+        truc.legend(fontsize=8, title="Nhóm thu nhập")
         return hinh
