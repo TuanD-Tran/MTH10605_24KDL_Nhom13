@@ -9,13 +9,12 @@ import sys
 import time
 from pathlib import Path
 
-import src.ha_tang_sac_ev.lam_sach as mod_lam_sach
 import numpy as np
 import pandas as pd
 
 import src.ha_tang_sac_ev.bieu_do as mod_bieu_do
+import src.ha_tang_sac_ev.lam_sach as mod_lam_sach
 import src.ha_tang_sac_ev.phan_tich as mod_phan_tich
-from src.ha_tang_sac_ev.phan_tich import BoPhanTich
 from src.ha_tang_sac_ev import (
     lam_sach,
     nap_du_lieu,
@@ -26,6 +25,7 @@ from src.ha_tang_sac_ev import (
 )
 from src.ha_tang_sac_ev.cau_hinh import CauHinh
 from src.ha_tang_sac_ev.lop_co_so import KhoKetQua, LoiDuAn, LoiNapDuLieu
+from src.ha_tang_sac_ev.phan_tich import BoPhanTich
 
 logger = logging.getLogger(__name__)
 GIAI_DOAN = ["nap", "lam-sach", "phan-tich", "bieu-do", "tat-ca"]
