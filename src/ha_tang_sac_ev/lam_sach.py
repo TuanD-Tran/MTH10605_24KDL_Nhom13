@@ -369,3 +369,154 @@ class XuLyThieu(BuocLamSach):
             So o se duoc dien.
         """
         return int(self._o_loi(bang).to_numpy().sum())
+    
+class GhepBang(BuocLamSach):
+    """Tach ba nguon, tao cot dan xuat va ghep thanh bang rong theo (iso3, nam)."""
+
+    KHOA_THONG_KE = "dong_bi_loai"
+
+    CHI_TIEU_WB = (
+        ("SP.POP.TOTL", "dan_so"),
+        ("NY.GDP.MKTP.CD", "gdp_usd"),
+    )
+    COT_EMBER = ("ti_trong_tai_tao_pct", "ti_trong_than_pct", "phat_thai_gco2_kwh")
+
+    def __init__(
+        self,
+        nam_dau: int,
+        nam_cuoi: int,
+        asean: list[str],
+        nguong_dc_nhanh_kw: float,
+        nguong_dc_sieu_nhanh_kw: float,
+        tien_to_ac: str,
+    ) -> None:
+        """Khoi tao voi cac tham so lay tu cau_hinh.yaml.
+
+        Tham so:
+            nam_dau: Nam dau cua so phan tich.
+            nam_cuoi: Nam cuoi cua so phan tich.
+            asean: Danh sach ma ISO3 cac nuoc ASEAN.
+            nguong_dc_nhanh_kw: Tu muc nay tro len la DC nhanh.
+            nguong_dc_sieu_nhanh_kw: Tu muc nay tro len la DC sieu nhanh.
+            tien_to_ac: Tien to ten loai dong dien AC.
+        """
+        self._nam_dau = int(nam_dau)
+        self._nam_cuoi = int(nam_cuoi)
+        self._asean = list(asean)
+        self._dc_nhanh = float(nguong_dc_nhanh_kw)
+        self._dc_sieu_nhanh = float(nguong_dc_sieu_nhanh_kw)
+        self._tien_to_ac = tien_to_ac.upper()
+
+    def phan_loai(self, bang: pd.DataFrame) -> pd.Series:
+        """Gan AC, DC_nhanh hoac DC_sieu_nhanh theo loai dong dien va cong suat.
+
+        Tham so:
+            bang: Bang OCM co cot loai_dong_dien (ten) va cong_suat_kw.
+
+        Tra ve:
+            Series ten nhom, cung chi so voi bang.
+        """
+        kw = bang["cong_suat_kw"]
+        nhanh = kw >= self._dc_nhanh
+        sieu_nhanh = kw >= self._dc_sieu_nhanh
+
+        theo_kw = np.where(
+            sieu_nhanh, "DC_sieu_nhanh", np.where(nhanh, "DC_nhanh", "AC")
+        )
+        theo_dc = np.where(sieu_nhanh, "DC_sieu_nhanh", "DC_nhanh")
+
+        ten = bang["loai_dong_dien"].astype("string").str.upper()
+        la_ac = ten.str.startswith(self._tien_to_ac).fillna(False).to_numpy(dtype=bool)
+        thieu = ten.isna().to_numpy()
+
+        return pd.Series(
+            np.where(la_ac, "AC", np.where(thieu, theo_kw, theo_dc)), index=bang.index
+        )
+
+    def _rong(
+        self, bang: pd.DataFrame, nguon: str, ten_cot: dict[str, str] | None
+    ) -> pd.DataFrame:
+        """Xoay chi tieu cua mot nguon thanh bang rong theo (iso3, nam_ghi_nhan).
+
+        Tham so:
+            bang: Bang xep chong dang dai chua du lieu tu cac nguon.
+            nguon: Ten nguon can trich xuat.
+            ten_cot: Tu dien anh xa ten chi tieu goc sang ten cot moi;
+                     truyen None de giu nguyen ten chi tieu goc.
+
+        Tra ve:
+            DataFrame dang rong voi khoa (iso3, nam_ghi_nhan) va moi chi tieu
+            la mot cot rieng biet.
+        """
+        phan = bang[
+            (bang["nguon"] == nguon) & bang["ma_quoc_gia"].notna() & bang["nam"].notna()
+        ]
+        if phan.empty:
+            return pd.DataFrame(columns=["iso3", "nam_ghi_nhan"])
+
+        phan = phan.assign(
+            iso3=phan["ma_quoc_gia"].astype(str),
+            nam_ghi_nhan=phan["nam"].astype("int64"),
+            chi_tieu=phan["chi_tieu"].map(ten_cot) if ten_cot else phan["chi_tieu"],
+        )
+        rong = phan.pivot_table(
+            index=["iso3", "nam_ghi_nhan"],
+            columns="chi_tieu",
+            values="gia_tri",
+            aggfunc="mean",
+        )
+
+        return rong.reset_index()
+
+    def xu_ly(self, bang: pd.DataFrame) -> pd.DataFrame:
+        """Loc dong OCM trong cua so nam, gan nhom sac va ghep Ember, World Bank.
+
+        Tham so:
+            bang: Bang xep chong da qua cac buoc lam sach tren.
+
+        Tra ve:
+            Bang rong theo COT_KET_QUA, mot dong moi dau noi.
+
+        Ngoai le:
+            LoiThieuCot: Thieu mot cot trong COT_XEP_CHONG.
+        """
+        self.kiem_tra_cot(bang, COT_XEP_CHONG)
+        ocm = bang[bang["nguon"] == "ocm"].copy()
+        ocm["iso3"] = ocm["ma_quoc_gia"].astype("string")
+        ocm["nam_ghi_nhan"] = ocm["ngay_tao"].dt.year
+
+        trong_cua_so = ocm["nam_ghi_nhan"].between(self._nam_dau, self._nam_cuoi)
+        giu = ocm["poi_id"].notna() & ocm["iso3"].notna() & trong_cua_so
+        ocm = ocm[giu].copy()
+        if ocm.empty:
+            return pd.DataFrame(columns=COT_KET_QUA)
+
+        ocm["poi_id"] = ocm["poi_id"].astype("int64")
+        ocm["nam_ghi_nhan"] = ocm["nam_ghi_nhan"].astype("int64")
+        ocm["iso3"] = ocm["iso3"].astype(str)
+        ocm["phan_loai_sac"] = self.phan_loai(ocm)
+
+        ember = self._rong(bang, "ember", None).reindex(
+            columns=["iso3", "nam_ghi_nhan", *self.COT_EMBER]
+        )
+        wb = self._rong(bang, "wb", dict(self.CHI_TIEU_WB)).reindex(
+            columns=["iso3", "nam_ghi_nhan", "dan_so", "gdp_usd"]
+        )
+        ocm = ocm.merge(ember, on=["iso3", "nam_ghi_nhan"], how="left")
+        ocm = ocm.merge(wb, on=["iso3", "nam_ghi_nhan"], how="left")
+
+        ocm["gdp_dau_nguoi_usd"] = ocm["gdp_usd"] / ocm["dan_so"].replace(0, np.nan)
+        ocm["la_asean"] = ocm["iso3"].isin(self._asean)
+
+        return ocm[COT_KET_QUA].reset_index(drop=True)
+
+    def dem_loi(self, bang: pd.DataFrame) -> int:
+        """Dem dong OCM bi loai vi ngoai cua so nam, thieu ma nuoc hoac thieu poi_id.
+
+        Tham so:
+            bang: Bang xep chong da qua cac buoc lam sach tren.
+
+        Tra ve:
+            So dong bi loai.
+        """
+        return int((bang["nguon"] == "ocm").sum() - len(self.xu_ly(bang)))
