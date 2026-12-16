@@ -6,8 +6,10 @@ from pathlib import Path
 import pandas as pd
 from matplotlib.figure import Figure
 
+from .cau_hinh import CauHinh
+from .lam_sach import TEP_CAU_HINH
 from .lop_co_so import LoiThieuCot
-from .phan_tich import COT_RONG
+from .phan_tich import COT_RONG, NHOM_SAC, BoPhanTich, PhanTichCoCau
 
 
 class BieuDo(ABC):
@@ -145,6 +147,7 @@ class BieuDoXepHang(BieuDoPhanTich):
         hinh.suptitle("Top 10 quốc gia theo đầu sạc ghi nhận (cam: ASEAN)")
         hinh.tight_layout()
         return hinh
+
 
 class BieuDoCoCau(BieuDoPhanTich):
     """Co cau AC, DC nhanh, DC sieu nhanh theo nuoc dan dau va nha van hanh lon."""
@@ -284,7 +287,9 @@ class BieuDoPhatThaiMatDo(BieuDoPhanTich):
         truc.set_yscale("log")
         truc.set_xlabel("Cường độ phát thải lưới điện (gCO₂e/kWh)")
         truc.set_ylabel("Đầu sạc / 100 nghìn dân (thang log)")
-        truc.set_title("Mối tương quan giữa cường độ phát thải lưới điện và mật độ đầu sạc xe đ")
+        truc.set_title(
+            "Mối tương quan giữa cường độ phát thải lưới điện và mật độ đầu sạc xe đ"
+        )
         if so_khong:
             truc.text(
                 0.01,
@@ -295,6 +300,7 @@ class BieuDoPhatThaiMatDo(BieuDoPhanTich):
             )
         truc.legend(fontsize=8, title="Nhóm thu nhập")
         return hinh
+
 
 class BieuDoPhatThaiGiaQuyen(BieuDoPhanTich):
     """Phat thai binh quan gia quyen cua dau sac moi theo nam."""
@@ -380,6 +386,7 @@ class BieuDoPhanRa(BieuDoPhanTich):
         )
         truc.grid(axis="y", linestyle="--", linewidth=0.36, alpha=0.3)
         return hinh
+
 
 class BoBieuDo:
     """Danh sach cac bieu do cua du an, ve va luu tat ca mot luot."""
