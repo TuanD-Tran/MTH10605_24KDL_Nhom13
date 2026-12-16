@@ -272,6 +272,7 @@ class ChuanHoaDanhMuc(BuocLamSach):
 
         return int(khac.to_numpy().sum())
 
+
 class LoaiTrungLap(BuocLamSach):
     """Bo cac dong giong het nhau o moi cot, giu dong xuat hien dau tien."""
 
@@ -369,7 +370,8 @@ class XuLyThieu(BuocLamSach):
             So o se duoc dien.
         """
         return int(self._o_loi(bang).to_numpy().sum())
-    
+
+
 class GhepBang(BuocLamSach):
     """Tach ba nguon, tao cot dan xuat va ghep thanh bang rong theo (iso3, nam)."""
 
@@ -520,3 +522,153 @@ class GhepBang(BuocLamSach):
             So dong bi loai.
         """
         return int((bang["nguon"] == "ocm").sum() - len(self.xu_ly(bang)))
+
+
+class BoLamSach:
+    """Chuoi cac buoc lam sach chay lan luot."""
+
+    def __init__(self, cac_buoc: list[BuocLamSach]) -> None:
+        """Khoi tao voi danh sach buoc theo thu tu chay.
+
+        Tham so:
+            cac_buoc: Cac doi tuong BuocLamSach.
+        """
+        self._cac_buoc = list(cac_buoc)
+
+    @classmethod
+    def mac_dinh(cls, ch: CauHinh, bat_buoc_tep: bool = True) -> "BoLamSach":
+        """Dung bo buoc mac dinh tu cau hinh.
+
+        Tham so:
+            ch: Cau hinh da doc tu cau_hinh.yaml.
+            bat_buoc_tep: Neu False, bo qua loi thieu tep danh muc ngoai.
+
+        Tra ve:
+            BoLamSach gom nam buoc theo thu tu.
+
+        Ngoai le:
+            LoiCauHinh: Thieu khoa trong nhanh phan_tich.
+            LoiNapDuLieu: Khi bat_buoc_tep=True ma tep danh muc khong doc duoc.
+        """
+        duong_dan = ch.duong_dan
+        return cls(
+            [
+                ChuanHoaKieu(),
+                ChuanHoaDanhMuc.tu_tep(
+                    duong_dan["bang_tra_quoc_gia"],
+                    duong_dan["referencedata"],
+                    bat_buoc=bat_buoc_tep,
+                ),
+                LoaiTrungLap(),
+                XuLyThieu(ch.tham_so("cong_suat_mac_dinh_kw")),
+                GhepBang(
+                    ch.tham_so("nam_dau"),
+                    ch.tham_so("nam_cuoi"),
+                    ch.tham_so("asean"),
+                    ch.tham_so("nguong_dc_nhanh_kw"),
+                    ch.tham_so("nguong_dc_sieu_nhanh_kw"),
+                    ch.tham_so("tien_to_ac"),
+                ),
+            ]
+        )
+
+    def __len__(self) -> int:
+        """So buoc trong bo lam sach.
+
+        Tra ve:
+            So buoc.
+        """
+        return len(self._cac_buoc)
+
+    def chay(self, bang: pd.DataFrame) -> pd.DataFrame:
+        """Chay lan luot tung buoc va ghi so dong vao nhat ky.
+
+        Tham so:
+            bang: Bang xep chong.
+
+        Tra ve:
+            Bang rong.
+        """
+        NHAT_KY.info("Bat dau chay %d buoc lam sach", len(self))
+        hien_tai = bang
+        for buoc in self._cac_buoc:
+            hien_tai = buoc.xu_ly(hien_tai)
+            NHAT_KY.info("%s: Con %d dong", type(buoc).__name__, len(hien_tai))
+
+        return hien_tai
+
+    def dem_loi_tung_buoc(self, bang: pd.DataFrame) -> dict[str, int]:
+        """Dem o hoac dong bi xu ly o tung buoc, tren dau ra cua buoc truoc do.
+
+        Tham so:
+            bang: Bang xep chong.
+
+        Tra ve:
+            Tu dien KHOA_THONG_KE cua buoc sang so o hoac dong.
+        """
+        dem: dict[str, int] = {}
+        hien_tai = bang
+        for buoc in self._cac_buoc:
+            dem[buoc.KHOA_THONG_KE] = buoc.dem_loi(hien_tai)
+            hien_tai = buoc.xu_ly(hien_tai)
+
+        return dem
+
+
+def lam_sach(df: pd.DataFrame) -> pd.DataFrame:
+    """Lam sach bang xep chong, tra ve bang rong.
+
+    Tham so:
+        df: Bang xep chong do nap_du_lieu tra ve.
+
+    Tra ve:
+        Bang rong, moi dong la mot dau noi tram sac, cot theo COT_KET_QUA.
+
+    Ngoai le:
+        LoiThieuCot: Khi thieu cot bat buoc.
+        LoiCauHinh: Khi cau_hinh.yaml thieu hoac sai khoa.
+    """
+    BuocLamSach.kiem_tra_cot(df, COT_XEP_CHONG)
+    if df.empty:
+        return pd.DataFrame(columns=COT_KET_QUA)
+    ch = CauHinh.tu_tep(Path(TEP_CAU_HINH))
+
+    return BoLamSach.mac_dinh(ch, bat_buoc_tep=False).chay(df)
+
+
+def thong_ke_lam_sach(truoc: pd.DataFrame, sau: pd.DataFrame) -> dict[str, int]:
+    """Dem cac thay doi lam sach da lam.
+
+    Tham so:
+        truoc: Bang xep chong truoc khi lam sach.
+        sau: Bang rong sau khi lam sach.
+
+    Tra ve:
+        Tu dien gia_tri_thieu, ban_ghi_trung, kieu_sai, danh_muc_chuan_hoa.
+
+    Ngoai le:
+        LoiThieuCot: Khi truoc thieu cot bat buoc.
+        LoiCauHinh: Khi cau_hinh.yaml thieu hoac sai khoa.
+    """
+    BuocLamSach.kiem_tra_cot(truoc, COT_XEP_CHONG)
+    if truoc.empty:
+        return {
+            "gia_tri_thieu": 0,
+            "ban_ghi_trung": 0,
+            "kieu_sai": 0,
+            "danh_muc_chuan_hoa": 0,
+        }
+    ch = CauHinh.tu_tep(Path(TEP_CAU_HINH))
+    dem = BoLamSach.mac_dinh(ch, bat_buoc_tep=False).dem_loi_tung_buoc(truoc)
+    con_thieu = int(
+        (sau[list(XuLyThieu.COT)].isna() | (sau[list(XuLyThieu.COT)] <= 0))
+        .to_numpy()
+        .sum()
+    )
+
+    return {
+        "gia_tri_thieu": max(dem["gia_tri_thieu"] - con_thieu, 0),
+        "ban_ghi_trung": dem["ban_ghi_trung"],
+        "kieu_sai": dem["kieu_sai"],
+        "danh_muc_chuan_hoa": dem["danh_muc_chuan_hoa"],
+    }
