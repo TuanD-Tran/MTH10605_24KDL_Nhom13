@@ -380,3 +380,86 @@ class BieuDoPhanRa(BieuDoPhanTich):
         )
         truc.grid(axis="y", linestyle="--", linewidth=0.36, alpha=0.3)
         return hinh
+
+class BoBieuDo:
+    """Danh sach cac bieu do cua du an, ve va luu tat ca mot luot."""
+
+    def __init__(self, cac_bieu_do: list[BieuDo]) -> None:
+        """Khoi tao voi danh sach bieu do.
+
+        Tham so:
+            cac_bieu_do: Cac doi tuong BieuDo, ve theo thu tu.
+        """
+        self._cac_bieu_do = list(cac_bieu_do)
+
+    @classmethod
+    def mac_dinh(cls, ch: CauHinh) -> "BoBieuDo":
+        """Tao bo nam bieu do cua du an.
+
+        Tham so:
+            ch: Cau hinh da doc tu cau_hinh.yaml.
+
+        Tra ve:
+            Doi tuong BoBieuDo gom nam bieu do h1 den h5.
+
+        Ngoai le:
+            LoiCauHinh: Thieu khoa trong nhanh phan_tich.
+        """
+        bo = BoPhanTich.mac_dinh(ch)
+        return cls(
+            [
+                BieuDoXepHang(bo),
+                BieuDoCoCau(bo),
+                BieuDoPhatThaiMatDo(bo),
+                BieuDoPhatThaiGiaQuyen(bo),
+                BieuDoPhanRa(bo),
+            ]
+        )
+
+    def __len__(self) -> int:
+        """So bieu do trong bo.
+
+        Tra ve:
+            So bieu do.
+        """
+        return len(self._cac_bieu_do)
+
+    def ve_tat_ca(self, bang: pd.DataFrame, thu_muc_ra: Path) -> list[Path]:
+        """Ve va luu tung bieu do; bang rong thi khong ghi gi.
+
+        Tham so:
+            bang: Bang rong tu lam_sach.
+            thu_muc_ra: Thu muc ghi cac tep png.
+
+        Tra ve:
+            Danh sach duong dan png da ghi, rong neu bang rong.
+
+        Ngoai le:
+            LoiThieuCot: Bang thieu cot ma mot bieu do can.
+        """
+        if bang.empty:
+            return []
+        return [bd.luu_hinh(bang, Path(thu_muc_ra)) for bd in self._cac_bieu_do]
+
+
+def ve_bieu_do(df: pd.DataFrame, thu_muc_ra: str | Path) -> list[Path]:
+    """Ve nam bieu do cua du an va luu thanh png.
+
+    Tham so:
+        df: bang du lieu da lam sach.
+        thu_muc_ra: thu muc ghi tep, duoc tao neu chua co.
+
+    Tra ve:
+        Danh sach duong dan cac tep png da ghi, rong neu df rong.
+
+    Ngoai le:
+        LoiThieuCot: khi df thieu cot ma mot bieu do can.
+        LoiCauHinh: khi cau_hinh.yaml thieu khoa can thiet.
+    """
+    for cot in COT_RONG:
+        if cot not in df.columns:
+            raise LoiThieuCot("bang sach", cot)
+    if df.empty:
+        return []
+    ch = CauHinh.tu_tep(Path(TEP_CAU_HINH))
+    return BoBieuDo.mac_dinh(ch).ve_tat_ca(df, Path(thu_muc_ra))
