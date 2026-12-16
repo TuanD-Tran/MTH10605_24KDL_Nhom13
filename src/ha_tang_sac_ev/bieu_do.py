@@ -288,7 +288,7 @@ class BieuDoPhatThaiMatDo(BieuDoPhanTich):
         truc.set_xlabel("Cường độ phát thải lưới điện (gCO₂e/kWh)")
         truc.set_ylabel("Đầu sạc / 100 nghìn dân (thang log)")
         truc.set_title(
-            "Mối tương quan giữa cường độ phát thải lưới điện và mật độ đầu sạc xe đ"
+            "Mối tương quan giữa cường độ phát thải lưới điện và mật độ đầu sạc xe điện"
         )
         if so_khong:
             truc.text(
