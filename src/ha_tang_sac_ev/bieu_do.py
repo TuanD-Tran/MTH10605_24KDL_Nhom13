@@ -378,7 +378,7 @@ class BieuDoPhanRa(BieuDoPhanTich):
             color=mau,
         )
         truc.bar_label(cot, fmt="%+.1f", padding=3)
-        truc.set_ylim(bottom=min(gia_tri) * 1.3, top=max(gia_tri) * 1.3)
+        truc.set_ylim(bottom=min(gia_tri) * 1.1, top=max(gia_tri) * 2)
         truc.axhline(0, color="black", linewidth=0.8)
         truc.set_ylabel("gCO₂e/kWh (dương: tăng phát thải)")
         truc.set_title(
