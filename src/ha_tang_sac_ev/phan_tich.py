@@ -429,3 +429,19 @@ def tong_hop(df: pd.DataFrame, theo: list[str]) -> pd.DataFrame:
         LoiDuAn: khi `theo` rong.
     """
     return PhanTichTongHop(theo).chay(df)
+
+def tra_loi_cau_hoi(df: pd.DataFrame) -> dict[str, object]:
+    """Tra loi cau hoi phan tich cua de tai bang cac con so.
+
+    Tham so:
+        df: bang du lieu da lam sach.
+
+    Tra ve:
+        Tu dien tu ba khoa tro len, moi khoa la mot con so hoac mot chuoi.
+
+    Ngoai le:
+        LoiThieuCot: khi df thieu cot can thiet.
+        LoiCauHinh: khi cau_hinh.yaml thieu khoa phan_tich.
+    """
+    ch = CauHinh.tu_tep(Path(TEP_CAU_HINH))
+    return CauHoiDeTai.tu_cau_hinh(ch).tra_loi(df)
