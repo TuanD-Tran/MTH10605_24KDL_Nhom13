@@ -21,7 +21,7 @@ from .phan_tich_phat_thai import (
     PhanTichTuongQuan,
     spearman,
 )
-from .src.ha_tang_sac_ev.cau_hinh import CauHinh
+from .cau_hinh import CauHinh
 
 __all__ = [
     "COT_RONG",
