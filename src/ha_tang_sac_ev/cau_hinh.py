@@ -57,8 +57,14 @@ class CauHinh:
 
         Tra ve:
             So nguyen hat giong ngau nhien.
+
+        Ngoai le:
+            LoiCauHinh: Khi gia tri seed khong phai so nguyen hop le.
         """
-        return int(self._du_lieu["seed"])
+        try:
+            return int(self._du_lieu["seed"])
+        except (TypeError, ValueError) as loi:
+            raise LoiCauHinh("Gia tri seed trong cau hinh phai la so nguyen") from loi
 
     @property
     def thu_muc_tho(self) -> Path:
@@ -119,7 +125,7 @@ class CauHinh:
         """Tra ve tu dien chua cac tham so phuc vu buoc phan tich va thong ke.
 
         Tra ve:
-           Tu dien chua cac tham so phan tich.
+            Tu dien chua cac tham so phan tich.
         """
         return self._du_lieu["phan_tich"]
 

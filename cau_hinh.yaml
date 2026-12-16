@@ -2,7 +2,7 @@ seed: 10605
 de_tai:
   nhom: "13"
   thanh_vien: ["24280113 Tuan", "24280011 Duy", "24280098 Phu", "24280112 Truong"]
-  cau_hoi: "Ha tang sac xe dien va phat thai luoi dien (2015-2025)"
+  cau_hoi: "Ha tang sac xe dien va phat thai luoi dien giai doan 2015-2025. Goc nhin ASEAN"
 duong_dan:
   raw: data/raw
   external: data/external
@@ -16,7 +16,7 @@ duong_dan:
 nguon:
   ocm: ocm
   ember: ember
-  worldbank: worldbank
+  worldbank: wb
 phan_tich:
   nam_dau: 2015
   nam_cuoi: 2025
@@ -24,11 +24,9 @@ phan_tich:
   nguong_dc_sieu_nhanh_kw: 150
   nguong_dan_so_toi_thieu: 1000000
   nguong_dau_sac_toi_thieu: 100
-  nguong_nhom_luoi_gco2_kw: [100, 400]
+  nguong_nhom_luoi_gco2_kwh: [100, 400]
   cong_suat_mac_dinh_kw: 22
+  top_n: 10
+  so_nam_giai_doan: 5
   tien_to_ac: AC
-  ma_nha_van_hanh_khong_ro: [1]
-  gop_nha_van_hanh:
-    tesla motors: Tesla
-    tesla, inc.: Tesla
   asean: [BRN, KHM, TLS, IDN, LAO, MYS, MMR, PHL, SGP, THA, VNM]
