@@ -295,3 +295,88 @@ class BieuDoPhatThaiMatDo(BieuDoPhanTich):
             )
         truc.legend(fontsize=8, title="Nhóm thu nhập")
         return hinh
+
+class BieuDoPhatThaiGiaQuyen(BieuDoPhanTich):
+    """Phat thai binh quan gia quyen cua dau sac moi theo nam."""
+
+    def __init__(self, bo: BoPhanTich) -> None:
+        """Khoi tao voi ten tep h4_phat_thai_gia_quyen.
+
+        Tham so:
+            bo: Doi tuong BoPhanTich.
+        """
+        super().__init__("h4_phat_thai_gia_quyen", bo)
+
+    def ve(self, bang: pd.DataFrame) -> Figure:
+        """Ve hai duong toan cau va ASEAN, truc tung bat dau tu 0.
+
+        Tham so:
+            bang: Bang rong tu lam_sach.
+
+        Tra ve:
+            Figure gom mot truc.
+        """
+        theo_nam = self._bo.gia_quyen.chay(bang)
+        hinh = Figure(figsize=(8, 4.5))
+        truc = hinh.subplots()
+        if theo_nam.empty:
+            self._trong(truc)
+            return hinh
+        cac_duong = (
+            ("phat_thai_toan_cau_gco2_kwh", "Toàn cầu"),
+            ("phat_thai_asean_gco2_kwh", "ASEAN"),
+        )
+        for cot, nhan in cac_duong:
+            truc.plot(theo_nam["nam_ghi_nhan"], theo_nam[cot], marker="o", label=nhan)
+        truc.set_ylim(bottom=0)
+        truc.set_xlabel("Năm ghi nhận")
+        truc.set_ylabel("gCO₂e/kWh")
+        truc.set_title("Phát thải lưới điện bình quân gia quyền của đầu sạc mới")
+        truc.grid(axis="y", linestyle="--", linewidth=0.36, alpha=0.3)
+        truc.legend()
+        return hinh
+
+
+class BieuDoPhanRa(BieuDoPhanTich):
+    """Phan ra thay doi phat thai gia quyen: hieu ung co cau, hieu ung luoi, phan du."""
+
+    def __init__(self, bo: BoPhanTich) -> None:
+        """Khoi tao voi ten tep h5_phan_ra.
+
+        Tham so:
+            bo: Doi tuong BoPhanTich.
+        """
+        super().__init__("h5_phan_ra", bo)
+
+    def ve(self, bang: pd.DataFrame) -> Figure:
+        """Ve ba cot co dau quanh 0 va ghi gia tri len moi cot.
+
+        Tham so:
+            bang: Bang rong tu lam_sach.
+
+        Tra ve:
+            Figure gom mot truc.
+        """
+        tong = self._bo.phan_ra.tong(bang)
+        hinh = Figure(figsize=(7, 4.5))
+        truc = hinh.subplots()
+        if not tong:
+            self._trong(truc)
+            return hinh
+        (a0, a1), (b0, b1) = self._bo.phan_ra.giai_doan
+        gia_tri = [tong["co_cau"], tong["luoi"], tong["phan_du"]]
+        mau = ["#B8312F" if v > 0 else "#4C78A8" for v in gia_tri]
+        cot = truc.bar(
+            ["Hiệu ứng cơ cấu nước", "Hiệu ứng lưới tự sạch", "Phần dư"],
+            gia_tri,
+            color=mau,
+        )
+        truc.bar_label(cot, fmt="%+.1f", padding=3)
+        truc.set_ylim(bottom=min(gia_tri) * 1.3, top=max(gia_tri) * 1.3)
+        truc.axhline(0, color="black", linewidth=0.8)
+        truc.set_ylabel("gCO₂e/kWh (dương: tăng phát thải)")
+        truc.set_title(
+            f"Phân rã ΔE = {tong['thay_doi']:+.1f} gCO₂e/kWh, {a0}-{a1} → {b0}-{b1}"
+        )
+        truc.grid(axis="y", linestyle="--", linewidth=0.36, alpha=0.3)
+        return hinh
