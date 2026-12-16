@@ -9,13 +9,13 @@ import sys
 import time
 from pathlib import Path
 
-import lam_sach as mod_lam_sach
+import src.ha_tang_sac_ev.lam_sach as mod_lam_sach
 import numpy as np
 import pandas as pd
 
-import bieu_do as mod_bieu_do
-import phan_tich as mod_phan_tich
-from phan_tich import BoPhanTich
+import src.ha_tang_sac_ev.bieu_do as mod_bieu_do
+import src.ha_tang_sac_ev.phan_tich as mod_phan_tich
+from src.ha_tang_sac_ev.phan_tich import BoPhanTich
 from src.ha_tang_sac_ev import (
     lam_sach,
     nap_du_lieu,
