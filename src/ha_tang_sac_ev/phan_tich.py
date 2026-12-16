@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .cau_hinh import CauHinh
 from .lam_sach import TEP_CAU_HINH
 from .phan_tich_co_cau import (
     COT_RONG,
@@ -21,7 +22,6 @@ from .phan_tich_phat_thai import (
     PhanTichTuongQuan,
     spearman,
 )
-from .cau_hinh import CauHinh
 
 __all__ = [
     "COT_RONG",
@@ -129,6 +129,7 @@ class BoPhanTich:
             "b8_phan_ra_theo_nuoc": self.phan_ra.chay(bang),
             "b9_tang_truong_theo_nam": self.tang_truong.chay(bang),
         }
+
 
 class CauHoiDeTai:
     """Tra loi cac cau hoi A1, A2, B1, B2, C1, C2 cua de tai bang cac con so."""
@@ -414,6 +415,7 @@ class CauHoiDeTai:
         cagr = self._bo.tang_truong.cagr(day_du[moc_dau], day_du[self._nam_cuoi], 5)
         return self._so(100 * cagr)
 
+
 def tong_hop(df: pd.DataFrame, theo: list[str]) -> pd.DataFrame:
     """Tong hop so lieu theo cac cot duoc chi dinh.
 
@@ -429,6 +431,7 @@ def tong_hop(df: pd.DataFrame, theo: list[str]) -> pd.DataFrame:
         LoiDuAn: khi `theo` rong.
     """
     return PhanTichTongHop(theo).chay(df)
+
 
 def tra_loi_cau_hoi(df: pd.DataFrame) -> dict[str, object]:
     """Tra loi cau hoi phan tich cua de tai bang cac con so.
