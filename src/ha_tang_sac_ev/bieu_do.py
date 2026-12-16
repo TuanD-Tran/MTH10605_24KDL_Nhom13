@@ -376,7 +376,7 @@ class BieuDoPhatThaiGiaQuyen(BieuDoPhanTich):
         truc.set_xlabel("Năm ghi nhận")
         truc.set_ylabel("gCO₂e/kWh")
         truc.set_title("Phát thải lưới điện bình quân gia quyền của đầu sạc mới")
-        truc.grid(axis="y", linestyle="--", linewidth=0.36, alpha=0.3)
+        truc.grid(axis="y", linestyle="--", linewidth=0.7, alpha=0.35)
         truc.legend()
         return hinh
 
@@ -422,7 +422,7 @@ class BieuDoPhanRa(BieuDoPhanTich):
         truc.set_title(
             f"Phân rã ΔE = {tong['thay_doi']:+.1f} gCO₂e/kWh, {a0}-{a1} → {b0}-{b1}"
         )
-        truc.grid(axis="y", linestyle="--", linewidth=0.36, alpha=0.3)
+        truc.grid(axis="y", linestyle="--", linewidth=0.7, alpha=0.35)
         return hinh
 
 
