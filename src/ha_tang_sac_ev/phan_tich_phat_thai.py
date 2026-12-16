@@ -237,3 +237,72 @@ class PhanTichPhanRa(BuocPhanTich):
             "luoi": float(kq["hieu_ung_luoi"].sum()),
             "phan_du": float(kq["phan_du"].sum()),
         }
+
+class PhanTichTuongQuan(BuocPhanTich):
+    """Tuong quan hang giua mat do dau sac va phat thai, co kiem soat GDP dau nguoi."""
+
+    COT_KET_QUA = (
+        "so_nuoc",
+        "rho_mat_do_phat_thai",
+        "rho_gdp_phat_thai",
+        "rho_gdp_mat_do",
+        "rho_rieng_phan_mat_do_phat_thai",
+    )
+
+    def __init__(self, quoc_gia: PhanTichQuocGia) -> None:
+        """Khoi tao voi doi tuong gom bang theo quoc gia.
+
+        Tham so:
+            quoc_gia: Doi tuong PhanTichQuocGia da co nguong chon nuoc.
+        """
+        self._quoc_gia = quoc_gia
+
+    @staticmethod
+    def rieng_phan(x: pd.Series, y: pd.Series, z: pd.Series) -> float:
+        """Tuong quan hang rieng phan cua x va y khi kiem soat z.
+
+        Tham so:
+            x: Bien thu nhat.
+            y: Bien thu hai.
+            z: Bien kiem soat, vi du GDP dau nguoi.
+
+        Tra ve:
+            He so rieng phan, NaN neu duoi 4 cap hop le hoac z gan nhu trung voi x hoac y.
+        """
+        cap = pd.concat([x, y, z], axis=1).dropna()
+        if len(cap) < 4:
+            return float("nan")
+        r_xy = spearman(cap.iloc[:, 0], cap.iloc[:, 1])
+        r_xz = spearman(cap.iloc[:, 0], cap.iloc[:, 2])
+        r_yz = spearman(cap.iloc[:, 1], cap.iloc[:, 2])
+        mau = (1 - r_xz**2) * (1 - r_yz**2)
+        if mau <= 0:
+            return float("nan")
+        return float((r_xy - r_xz * r_yz) / np.sqrt(mau))
+
+    def chay(self, bang: pd.DataFrame) -> pd.DataFrame:
+        """Tinh bon he so tuong quan tren cac nuoc du dieu kien.
+
+        Tham so:
+            bang: Bang rong tu lam_sach.
+
+        Tra ve:
+            DataFrame mot dong theo COT_KET_QUA.
+
+        Ngoai le:
+            LoiThieuCot: Thieu mot cot can thiet.
+        """
+        tq = self._quoc_gia.chay(bang)
+        dk = tq[tq["du_dieu_kien"].astype(bool)]
+        mat_do, phat_thai = dk["dau_sac_tren_100k_dan"], dk["phat_thai"]
+        gdp = dk["gdp_dau_nguoi_usd"]
+        dong = {
+            "so_nuoc": int(
+                dk[["dau_sac_tren_100k_dan", "phat_thai"]].dropna().shape[0]
+            ),
+            "rho_mat_do_phat_thai": spearman(mat_do, phat_thai),
+            "rho_gdp_phat_thai": spearman(gdp, phat_thai),
+            "rho_gdp_mat_do": spearman(gdp, mat_do),
+            "rho_rieng_phan_mat_do_phat_thai": self.rieng_phan(mat_do, phat_thai, gdp),
+        }
+        return pd.DataFrame([dong], columns=list(self.COT_KET_QUA))
