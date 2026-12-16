@@ -1,0 +1,273 @@
+"""Cac buoc lam sach tren bang xep chong."""
+
+import json
+import logging
+from abc import ABC, abstractmethod
+from collections.abc import Iterable
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .cau_hinh import CauHinh
+from .lop_co_so import COT_XEP_CHONG, LoiNapDuLieu, LoiThieuCot
+
+NHAT_KY = logging.getLogger(__name__)
+TEP_CAU_HINH = "cau_hinh.yaml"
+COT_KET_QUA = [
+    "poi_id",
+    "iso3",
+    "nam_ghi_nhan",
+    "nha_van_hanh",
+    "phan_loai_sac",
+    "cong_suat_kw",
+    "so_dau_sac",
+    "phat_thai_gco2_kwh",
+    "ti_trong_tai_tao_pct",
+    "ti_trong_than_pct",
+    "dan_so",
+    "gdp_usd",
+    "gdp_dau_nguoi_usd",
+    "la_asean",
+]
+
+
+class BuocLamSach(ABC):
+    """Lop truu tuong cho mot buoc lam sach."""
+
+    KHOA_THONG_KE = ""
+
+    @abstractmethod
+    def xu_ly(self, bang: pd.DataFrame) -> pd.DataFrame:
+        """Tra ve ban sao da lam sach, khong sua bang dau vao.
+
+        Tham so:
+            bang: Bang xep chong tu nap_du_lieu.
+
+        Tra ve:
+            DataFrame moi.
+
+        Ngoai le:
+            LoiThieuCot: Bang thieu cot buoc lam sach can.
+        """
+
+    @abstractmethod
+    def dem_loi(self, bang: pd.DataFrame) -> int:
+        """Dem so o ma buoc lam sach se sua tren bang dau vao.
+
+        Tham so:
+            bang: Bang xep chong tu nap_du_lieu.
+
+        Tra ve:
+            So o se bi sua.
+        """
+
+    @staticmethod
+    def kiem_tra_cot(bang: pd.DataFrame, cac_cot: Iterable[str]) -> None:
+        """Nem LoiThieuCot neu bang thieu mot trong cac cot.
+
+        Tham so:
+            bang: Bang can kiem tra.
+            cac_cot: Ten cac cot bat buoc.
+
+        Ngoai le:
+            LoiThieuCot: Bang thieu cot dau tien trong cac cot.
+        """
+        for cot in cac_cot:
+            if cot not in bang.columns:
+                raise LoiThieuCot("bang nap", cot)
+
+
+class ChuanHoaKieu(BuocLamSach):
+    """Ep kieu so va ngay, gia tri khong ep duoc thanh o trong."""
+
+    KHOA_THONG_KE = "kieu_sai"
+
+    COT_SO = (
+        "nam",
+        "gia_tri",
+        "poi_id",
+        "cong_suat_kw",
+        "so_dau_sac",
+    )
+    COT_NGAY = "ngay_tao"
+
+    def xu_ly(self, bang: pd.DataFrame) -> pd.DataFrame:
+        """Ep kieu cac cot so va ngay.
+
+        Tham so:
+            bang: Bang xep chong tu nap_du_lieu.
+
+        Tra ve:
+            DataFrame moi, nam kieu Int64, ngay_tao kieu datetime UTC.
+
+        Ngoai le:
+            LoiThieuCot: Thieu cot trong COT_SO hoac COT_NGAY.
+        """
+        self.kiem_tra_cot(bang, (*self.COT_SO, self.COT_NGAY))
+        bang = bang.copy()
+
+        for cot in self.COT_SO:
+            bang[cot] = pd.to_numeric(bang[cot], errors="coerce")
+
+        bang["nam"] = bang["nam"].astype("Int64")
+        bang[self.COT_NGAY] = pd.to_datetime(
+            bang[self.COT_NGAY], format="ISO8601", errors="coerce", utc=True
+        )
+
+        return bang
+
+    def dem_loi(self, bang: pd.DataFrame) -> int:
+        """Dem o co gia tri nhung bi ep thanh rong.
+
+        Tham so:
+            bang: Bang xep chong tu nap_du_lieu.
+
+        Tra ve:
+            So o sai kieu.
+        """
+        sau = self.xu_ly(bang)
+        cot = [*self.COT_SO, self.COT_NGAY]
+
+        return int((bang[cot].notna() & sau[cot].isna()).to_numpy().sum())
+
+
+class ChuanHoaDanhMuc(BuocLamSach):
+    """Doi ma quoc gia ve ISO3, doi ma nha van hanh va loai dong dien thanh ten."""
+
+    KHOA_THONG_KE = "danh_muc_chuan_hoa"
+
+    KHOA_ISO3 = "id"
+    KHOA_ISO2 = "iso2Code"
+    KHOA_VUNG = "region"
+    NHA_VAN_HANH_KHONG_RO = ("(Unknown Operator)", "")
+
+    def __init__(
+        self,
+        iso2_sang_iso3: dict[str, str],
+        ten_nha_van_hanh: dict[int, str],
+        ten_loai_dong_dien: dict[int, str],
+    ) -> None:
+        """Khoi tao bo chuan hoa danh muc voi cac tu dien tra cuu.
+
+        Tham so:
+            iso2_sang_iso3: Anh xa ma quoc gia 2 ky tu sang 3 ky tu.
+            ten_nha_van_hanh: Anh xa ID nha van hanh sang ten chuan.
+            ten_loai_dong_dien: Anh xa ID loai dong dien sang ten chuan.
+        """
+        self._iso2_sang_iso3 = dict(iso2_sang_iso3)
+        self._ten_nha_van_hanh = dict(ten_nha_van_hanh)
+        self._ten_loai_dong_dien = dict(ten_loai_dong_dien)
+
+    @classmethod
+    def tu_tep(
+        cls, bang_tra: Path, tham_chieu: Path, bat_buoc: bool = True
+    ) -> "ChuanHoaDanhMuc":
+        """Doc bang tra quoc gia va referencedata.json cua OCM.
+
+        Tham so:
+            bang_tra: Duong dan den data/external/bang_tra_quoc_gia.json.
+            tham_chieu: Duong dan den data/raw/ocm/referencedata.json.
+            bat_buoc: Neu False, tra ve bang tra rong khi tep chua ton tai.
+
+        Tra ve:
+            Doi tuong ChuanHoaDanhMuc.
+
+        Ngoai le:
+            LoiNapDuLieu: Khi bat_buoc=True ma tep khong ton tai, hong JSON
+                          hoac thieu khoa cau truc.
+        """
+        if not bat_buoc and (
+            not Path(bang_tra).exists() or not Path(tham_chieu).exists()
+        ):
+            NHAT_KY.warning(
+                "Khong tim thay tep danh muc tham chieu, dung bang tra rong"
+            )
+            return cls({}, {}, {})
+
+        try:
+            with open(bang_tra, encoding="utf-8") as file:
+                du_lieu_nuoc = json.load(file)
+            with open(tham_chieu, encoding="utf-8") as file:
+                goc = json.load(file)
+
+            cac_nuoc = du_lieu_nuoc[1]
+            iso = {
+                n[cls.KHOA_ISO2]: n[cls.KHOA_ISO3]
+                for n in cac_nuoc
+                if n[cls.KHOA_VUNG]["value"] != "Aggregates"
+            }
+            nha_van_hanh = {int(m["ID"]): m["Title"] for m in goc["Operators"]}
+            dong_dien = {int(m["ID"]): m["Title"] for m in goc["CurrentTypes"]}
+        except (
+            OSError,
+            json.JSONDecodeError,
+            KeyError,
+            IndexError,
+            TypeError,
+            ValueError,
+        ) as loi:
+            raise LoiNapDuLieu(
+                f"Khong doc duoc tep tham chieu danh muc: {loi}"
+            ) from loi
+
+        return cls(iso, nha_van_hanh, dong_dien)
+
+    @staticmethod
+    def _tra_ma(cot: pd.Series, ten: dict[int, str]) -> pd.Series:
+        """Doi cot ID thanh ten, ID thieu hoac khong co trong bang tra thanh o trong.
+
+        Tham so:
+            cot: Cot chua ma ID can tra cuu.
+            ten: Tu dien anh xa tu ma ID kieu int sang ten kieu str.
+
+        Tra ve:
+            Series kieu string chua ten tuong ung, gia tri khong khop thanh NA.
+        """
+        ma = pd.to_numeric(cot, errors="coerce")
+
+        return ma.map(ten).astype("string")
+
+    def xu_ly(self, bang: pd.DataFrame) -> pd.DataFrame:
+        """Doi ISO2 sang ISO3, doi ID nha van hanh va loai dong dien thanh ten.
+
+        Tham so:
+            bang: Bang xep chong tu nap_du_lieu, hai cot nha_van_hanh va
+                  loai_dong_dien chi chua ID cua OCM.
+
+        Tra ve:
+            DataFrame moi, ma khong co trong bang tra thanh o trong.
+
+        Ngoai le:
+            LoiThieuCot: Thieu cot ma_quoc_gia, nha_van_hanh hoac loai_dong_dien.
+        """
+        self.kiem_tra_cot(bang, ("ma_quoc_gia", "nha_van_hanh", "loai_dong_dien"))
+        bang = bang.copy()
+        ma = bang["ma_quoc_gia"].astype("string").str.strip().str.upper()
+
+        bang["ma_quoc_gia"] = ma.where(ma.str.len() != 2, ma.map(self._iso2_sang_iso3))
+        ten = self._tra_ma(bang["nha_van_hanh"], self._ten_nha_van_hanh)
+        ten = ten.str.split().str.join(" ")
+        bang["nha_van_hanh"] = ten.mask(ten.isin(self.NHA_VAN_HANH_KHONG_RO))
+        bang["loai_dong_dien"] = self._tra_ma(
+            bang["loai_dong_dien"], self._ten_loai_dong_dien
+        )
+
+        return bang
+
+    def dem_loi(self, bang: pd.DataFrame) -> int:
+        """Dem o ma quoc gia, nha van hanh hoac loai dong dien bi doi.
+
+        Tham so:
+            bang: Bang xep chong tu nap_du_lieu.
+
+        Tra ve:
+            So o bi doi.
+        """
+        sau = self.xu_ly(bang)
+        cot = ["ma_quoc_gia", "nha_van_hanh", "loai_dong_dien"]
+        khac = bang[cot].astype("string").fillna("") != sau[cot].astype(
+            "string"
+        ).fillna("")
+
+        return int(khac.to_numpy().sum())
