@@ -271,3 +271,101 @@ class ChuanHoaDanhMuc(BuocLamSach):
         ).fillna("")
 
         return int(khac.to_numpy().sum())
+
+class LoaiTrungLap(BuocLamSach):
+    """Bo cac dong giong het nhau o moi cot, giu dong xuat hien dau tien."""
+
+    KHOA_THONG_KE = "ban_ghi_trung"
+
+    def xu_ly(self, bang: pd.DataFrame) -> pd.DataFrame:
+        """Bo dong trung.
+
+        Tham so:
+            bang: Bang xep chong da ep kieu va chuan hoa danh muc.
+
+        Tra ve:
+            DataFrame moi, chi so dat lai tu 0.
+        """
+        return bang.drop_duplicates(ignore_index=True)
+
+    def dem_loi(self, bang: pd.DataFrame) -> int:
+        """Dem dong trung voi mot dong truoc do.
+
+        Tham so:
+            bang: Bang xep chong da ep kieu va chuan hoa danh muc.
+
+        Tra ve:
+            So dong se bi bo.
+        """
+        return int(bang.duplicated().sum())
+
+
+class XuLyThieu(BuocLamSach):
+    """Dien cong suat va so dau sac thieu hoac khong duong, chi tren dong OCM."""
+
+    KHOA_THONG_KE = "gia_tri_thieu"
+
+    COT = ("cong_suat_kw", "so_dau_sac")
+
+    def __init__(self, cong_suat_mac_dinh_kw: float) -> None:
+        """Khoi tao voi cong suat dung khi toan bang khong co gia tri nao.
+
+        Tham so:
+            cong_suat_mac_dinh_kw: Cong suat du phong, lay tu cau_hinh.yaml.
+        """
+        self._mac_dinh = float(cong_suat_mac_dinh_kw)
+
+    def _o_loi(self, bang: pd.DataFrame) -> pd.DataFrame:
+        """Danh dau o thieu hoac khong duong tren cac dong OCM.
+
+        Tham so:
+            bang: DataFrame can kiem tra, phai co cot nguon va cac cot trong COT.
+
+        Tra ve:
+            DataFrame kieu bool cung kich thuoc voi bang[COT], True tai cac o
+            thuoc nguon ocm bi thieu (NA) hoac co gia tri nho hon hoac bang 0.
+        """
+        so = bang[list(self.COT)]
+        loi = so.isna() | (so <= 0)
+        loi.loc[bang["nguon"] != "ocm", :] = False
+
+        return loi
+
+    def xu_ly(self, bang: pd.DataFrame) -> pd.DataFrame:
+        """Dien cong suat bang trung vi theo loai dong dien, so dau sac bang 1.
+
+        Tham so:
+            bang: Bang da ep kieu va chuan hoa danh muc.
+
+        Tra ve:
+            DataFrame moi, dong khong phai OCM giu nguyen.
+
+        Ngoai le:
+            LoiThieuCot: Thieu cot nguon, loai_dong_dien, cong_suat_kw hoac so_dau_sac.
+        """
+        self.kiem_tra_cot(bang, ("nguon", "loai_dong_dien", *self.COT))
+        kq = bang.copy()
+        la_ocm = kq["nguon"] == "ocm"
+        kw = kq["cong_suat_kw"].where(kq["cong_suat_kw"] > 0)
+        kw_ocm = kw.where(la_ocm)
+        trung_vi = kw_ocm.groupby(kq["loai_dong_dien"], dropna=False).transform(
+            "median"
+        )
+        chung = kw_ocm.median()
+        chung = self._mac_dinh if pd.isna(chung) else chung
+        kq["cong_suat_kw"] = kw.where(~la_ocm, kw_ocm.fillna(trung_vi).fillna(chung))
+        dau = kq["so_dau_sac"].where(kq["so_dau_sac"] > 0)
+        kq["so_dau_sac"] = dau.where(~la_ocm, dau.fillna(1)).round().astype("Int64")
+
+        return kq
+
+    def dem_loi(self, bang: pd.DataFrame) -> int:
+        """Dem o cong_suat_kw, so_dau_sac thieu hoac khong duong tren dong OCM.
+
+        Tham so:
+            bang: Bang da ep kieu va chuan hoa danh muc.
+
+        Tra ve:
+            So o se duoc dien.
+        """
+        return int(self._o_loi(bang).to_numpy().sum())
