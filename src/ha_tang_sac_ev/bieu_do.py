@@ -176,35 +176,72 @@ class BieuDoCoCau(BieuDoPhanTich):
         nuoc = self._bo.co_cau_nuoc.chay(bang)
         nuoc = nuoc[nuoc["iso3"].isin(top_nuoc["iso3"])]
         nvh = self._bo.co_cau_nha_van_hanh.chay(bang).head(self._bo.top_n)
-        hinh = Figure(figsize=(11, 5))
+
+        hinh = Figure(figsize=(11.5, 5.2))
         cac_truc = hinh.subplots(1, 2)
         cac_phan = (
             (nuoc, "iso3", "Nước dẫn đầu"),
             (nvh, "nha_van_hanh", "Nhà vận hành lớn"),
         )
+
+        tay_cam, nhan_legend = [], []
         for truc, (du_lieu, cot, tieu_de) in zip(cac_truc, cac_phan):
             du_lieu = du_lieu.dropna(subset=list(PhanTichCoCau.COT_TY_LE))
             if du_lieu.empty:
                 self._trong(truc)
                 continue
+
             du_lieu = du_lieu.iloc[::-1]
             nhan = [str(x) for x in du_lieu[cot]]
             trai = pd.Series(0.0, index=du_lieu.index)
+
             for nhom, cot_ty_le in zip(NHOM_SAC, PhanTichCoCau.COT_TY_LE):
-                truc.barh(
+                gia_tri = list(du_lieu[cot_ty_le])
+                thanh = truc.barh(
                     nhan,
-                    list(du_lieu[cot_ty_le]),
+                    gia_tri,
                     left=list(trai),
                     color=MAU_NHOM_SAC[nhom],
+                    edgecolor="white",
+                    linewidth=0.6,
                     label=NHAN_NHOM_SAC[nhom],
                 )
+                nhan_phan_tram = [f"{v:.0f}%" if v >= 8 else "" for v in gia_tri]
+                truc.bar_label(
+                    thanh,
+                    labels=nhan_phan_tram,
+                    label_type="center",
+                    color="white",
+                    fontsize=8,
+                    fontweight="bold",
+                )
                 trai = trai + du_lieu[cot_ty_le]
+
+            if not tay_cam:
+                tay_cam, nhan_legend = truc.get_legend_handles_labels()
+
             truc.set_xlim(0, 100)
             truc.set_xlabel("Tỷ trọng đầu sạc (%)")
-            truc.set_title(tieu_de)
-        cac_truc[0].legend(loc="lower right", fontsize=8)
-        hinh.suptitle("Cơ cấu đầu sạc theo công suất (tính theo số đầu sạc)")
-        hinh.tight_layout()
+            truc.set_title(tieu_de, pad=10)
+            truc.spines["top"].set_visible(False)
+            truc.spines["right"].set_visible(False)
+
+        hinh.suptitle(
+            "Cơ cấu đầu sạc theo công suất (tính theo số đầu sạc)",
+            fontsize=13,
+            y=0.97,
+        )
+        if tay_cam:
+            hinh.legend(
+                tay_cam,
+                nhan_legend,
+                loc="upper center",
+                bbox_to_anchor=(0.5, 0.91),
+                ncol=len(NHOM_SAC),
+                frameon=False,
+                fontsize=9,
+            )
+        hinh.tight_layout(rect=[0, 0, 1, 0.85])
         return hinh
 
 
@@ -298,6 +335,7 @@ class BieuDoPhatThaiMatDo(BieuDoPhanTich):
                 transform=truc.transAxes,
                 fontsize=7,
             )
+        truc.grid(True, linestyle="--", linewidth=0.7, alpha=0.35, color="gray")
         truc.legend(fontsize=8, title="Nhóm thu nhập")
         return hinh
 
