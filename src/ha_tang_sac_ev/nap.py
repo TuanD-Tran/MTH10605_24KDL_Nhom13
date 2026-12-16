@@ -108,3 +108,85 @@ class NapOCM(NguonDuLieu):
             }
             for c in dau_noi
         ]
+
+class NapEmber(NguonDuLieu):
+    """Doc cac tep csv Ember va luu tru ba chi tieu cua do an."""
+
+    TEN_NGUON = "ember"
+    THU_MUC = "ember"
+    COT_BAT_BUOC = (
+        "ISO 3 code",
+        "Year",
+        "Area type",
+        "Electricity source",
+        "Share of generation (%)",
+        "Emissions intensity (gCO2e/kWh)",
+    )
+    NGUON_TAI_TAO = "Renewables"
+    NGUON_THAN = "Coal"
+    NGUON_TONG = "Total generation"
+    CHI_TIEU = (
+        (NGUON_TAI_TAO, "Share of generation (%)", "ti_trong_tai_tao_pct"),
+        (NGUON_THAN, "Share of generation (%)", "ti_trong_than_pct"),
+        (NGUON_TONG, "Emissions intensity (gCO2e/kWh)", "phat_thai_gco2_kwh"),
+    )
+    LOAI_QUOC_GIA = "Country or economy"
+
+    def doc(self) -> pd.DataFrame:
+        """Doc moi tep csv trong ember/, giu ba chi tieu va xep chong.
+
+        Tra ve:
+            DataFrame theo COT_XEP_CHONG, cot nguon la ember.
+
+        Ngoai le:
+            LoiThieuCot: Tep thieu mot cot trong COT_BAT_BUOC.
+            LoiNapDuLieu: Khong co tep csv hoac khong doc duoc tep.
+        """
+        thu_muc = self._thu_muc_tho / self.THU_MUC
+        cac_tep = sorted(thu_muc.glob("*.csv"))
+        if not cac_tep:
+            raise LoiNapDuLieu(f"Khong co tep csv trong {thu_muc}")
+        bang = pd.concat([self._doc_tep(tep) for tep in cac_tep], ignore_index=True)
+        bang["nguon"] = self.ten_nguon
+        return self.chuan_cot(bang)
+
+    def _doc_tep(self, tep: Path) -> pd.DataFrame:
+        """Doc mot tep csv, kiem tra cot bat buoc va trich xuat cac chi tieu.
+
+        Tham so:
+            tep: Duong dan den tep csv can doc.
+
+        Tra ve:
+            DataFrame gom cac cot ma_quoc_gia, nam, chi_tieu, gia_tri
+            da duoc loc theo LOAI_QUOC_GIA va CHI_TIEU.
+
+        Ngoai le:
+            LoiNapDuLieu: khong doc duoc tep do loi he thong, ma hoa hoac dinh dang.
+            LoiThieuCot: tep thieu mot cot trong COT_BAT_BUOC.
+        """
+        try:
+            bang = pd.read_csv(
+                tep, dtype=str, keep_default_na=False, na_values=[""], encoding="utf-8"
+            )
+        except (OSError, UnicodeDecodeError, pd.errors.ParserError) as loi:
+            raise LoiNapDuLieu(f"Khong doc duoc tep {tep.name}: {loi}") from loi
+
+        for cot in self.COT_BAT_BUOC:
+            if cot not in bang.columns:
+                raise LoiThieuCot(tep.name, cot)
+
+        bang = bang[bang["Area type"] == self.LOAI_QUOC_GIA]
+        cac_khoi = []
+        for nguon, cot_gia_tri, chi_tieu in self.CHI_TIEU:
+            khoi = bang[bang["Electricity source"] == nguon]
+            cac_khoi.append(
+                pd.DataFrame(
+                    {
+                        "ma_quoc_gia": khoi["ISO 3 code"],
+                        "nam": khoi["Year"],
+                        "chi_tieu": chi_tieu,
+                        "gia_tri": khoi[cot_gia_tri],
+                    }
+                )
+            )
+        return pd.concat(cac_khoi, ignore_index=True)
