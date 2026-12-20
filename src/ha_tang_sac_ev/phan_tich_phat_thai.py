@@ -238,6 +238,7 @@ class PhanTichPhanRa(BuocPhanTich):
             "phan_du": float(kq["phan_du"].sum()),
         }
 
+
 class PhanTichTuongQuan(BuocPhanTich):
     """Tuong quan hang giua mat do dau sac va phat thai, co kiem soat GDP dau nguoi."""
 

@@ -52,6 +52,7 @@ class BuocPhanTich(ABC):
             if cot not in bang.columns:
                 raise LoiThieuCot("bang sach", cot)
 
+
 class PhanTichTangTruong(BuocPhanTich):
     """So diem sac moi va tich luy theo quoc gia, nam."""
 
@@ -158,7 +159,8 @@ class PhanTichTongHop(BuocPhanTich):
             ty_le_dau_noi_dc_pct=("_la_dc", lambda s: 100 * s.mean()),
             phat_thai_trung_binh_gco2_kwh=("phat_thai_gco2_kwh", "mean"),
         ).reset_index()
-        
+
+
 class PhanTichQuocGia(BuocPhanTich):
     """Gom bang rong thanh mot dong moi quoc gia va chuan hoa theo dan so, GDP."""
 
