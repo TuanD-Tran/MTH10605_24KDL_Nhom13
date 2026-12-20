@@ -1,4 +1,3 @@
-data/raw/
 data/interim/
 data/processed/
 .venv/
@@ -7,4 +6,3 @@ __pycache__/
 ket_qua/
 .ipynb_checkpoints/
 .DS_Store
-ket_qua/nhat_ky.log
