@@ -7,6 +7,7 @@ contourpy==1.4.0
 cycler==0.12.1
 debugpy==1.8.22
 executing==2.3.0
+flake8==7.5.0
 fonttools==4.69.1
 idna==3.20
 iniconfig==2.3.1
@@ -20,6 +21,7 @@ jupyter_core==5.9.1
 kiwisolver==1.5.1
 matplotlib==3.11.2
 matplotlib-inline==0.2.2
+mccabe==0.7.0
 narwhals==2.30.0
 nest-asyncio2==1.7.4
 numpy==2.5.5
@@ -34,6 +36,8 @@ prompt_toolkit==3.0.53
 psutil==7.2.2
 ptyprocess==0.7.0
 pure_eval==0.2.4
+pycodestyle==2.15.0
+pyflakes==4.1.0
 Pygments==2.21.0
 pyparsing==3.3.3
 pytest==9.2.0
